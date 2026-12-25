@@ -61,6 +61,7 @@ jobs:
       - name: Zip portable to release assets
         run: |
           cd src-tauri/target/release
+          Copy-Item ../../../src-tauri/ffmpeg/com.lanyeeee.bilibili-video-downloader-ffmpeg-x86_64-pc-windows-msvc.exe com.lanyeeee.bilibili-video-downloader-ffmpeg.exe
           Copy-Item ../../../LICENSE*.md .
           7z a -tzip ../../../artifacts/${{ env.REPO_NAME }}_${{ env.VERSION }}_windows_x64_portable.zip ${{ env.REPO_NAME }}.exe com.lanyeeee.bilibili-video-downloader-ffmpeg.exe LICENSE*.md
 
@@ -115,6 +116,7 @@ jobs:
       - name: Zip portable to release assets
         run: |
           cd src-tauri/target/release
+          install -m 755 ../../../src-tauri/ffmpeg/com.lanyeeee.bilibili-video-downloader-ffmpeg-x86_64-unknown-linux-gnu com.lanyeeee.bilibili-video-downloader-ffmpeg
           cp ../../../LICENSE*.md .
           tar -czf ../../../artifacts/${{ env.REPO_NAME }}_${{ env.VERSION }}_linux_amd64_portable.tar.gz ${{ env.REPO_NAME }} com.lanyeeee.bilibili-video-downloader-ffmpeg LICENSE*.md
 
