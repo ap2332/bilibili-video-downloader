@@ -1,7 +1,7 @@
 # bilibili-video-downloader
 
 [![Release](https://img.shields.io/github/v/release/ap2332/bilibili-video-downloader)](https://github.com/ap2332/bilibili-video-downloader/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
+[![License: MIT + MIT-0 or 0BSD](https://img.shields.io/badge/License-MIT%20%2B%20%28MIT--0%20OR%200BSD%29-blue)](../LICENSE.md)
 
 **Langues :**
 [English](../README.md) |
@@ -37,4 +37,4 @@ pnpm build
 
 ## Licence
 
-Distribué sous licence [MIT License](../LICENSE). Vous devrez peut-être respecter les exigences d'attribution de tiers.
+Le code original de [`lanyeeee/bilibili-video-downloader`](https://github.com/lanyeeee/bilibili-video-downloader) reste sous [licence MIT](../LICENSE_lanyeeee.md) ; ses mentions de droit d’auteur et d’autorisation doivent être conservées. Les nouvelles contributions originales à ce dépôt sont disponibles, au choix, sous [MIT No Attribution (MIT-0)](../LICENSE-mit-0.md) ou [BSD Zero Clause (0BSD)](../LICENSE-0bsd.md). Les obligations de licence et d’attribution des tiers restent applicables. Voir [LICENSE.md](../LICENSE.md).

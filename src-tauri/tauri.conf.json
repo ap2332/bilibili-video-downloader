@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "bilibili-video-downloader",
-  "version": "0.2.1",
+  "version": "0.2.5",
   "identifier": "com.lanyeeee.bilibili-video-downloader",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -23,7 +23,7 @@
       "deb",
       "rpm"
     ],
-    "licenseFile": "../LICENSE",
+    "licenseFile": "../LICENSE_lanyeeee.md",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -44,6 +44,12 @@
     },
     "macOS": {
       "signingIdentity": "-"
+    },
+    "resources": {
+      "../LICENSE.md": "licenses/LICENSE.md",
+      "../LICENSE_lanyeeee.md": "licenses/LICENSE_lanyeeee.md",
+      "../LICENSE-mit-0.md": "licenses/LICENSE-mit-0.md",
+      "../LICENSE-0bsd.md": "licenses/LICENSE-0bsd.md"
     }
   }
 }

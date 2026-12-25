@@ -1,7 +1,7 @@
 # bilibili-video-downloader
 
 [![Release](https://img.shields.io/github/v/release/ap2332/bilibili-video-downloader)](https://github.com/ap2332/bilibili-video-downloader/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
+[![License: MIT + MIT-0 or 0BSD](https://img.shields.io/badge/License-MIT%20%2B%20%28MIT--0%20OR%200BSD%29-blue)](../LICENSE.md)
 
 **言語：**
 [English](../README.md) |
@@ -37,4 +37,4 @@ pnpm build
 
 ## ライセンス
 
-[MIT License](../LICENSE) の下で提供されています。サードパーティのライセンス・帰属表示要件に従う必要があります。
+[`lanyeeee/bilibili-video-downloader`](https://github.com/lanyeeee/bilibili-video-downloader) の元のコードは引き続き [MIT ライセンス](../LICENSE_lanyeeee.md) に従い、著作権表示と許諾表示を保持する必要があります。このリポジトリへの新規の独自貢献は、[MIT No Attribution (MIT-0)](../LICENSE-mit-0.md) または [BSD Zero Clause (0BSD)](../LICENSE-0bsd.md) のいずれかを選択して利用できます。既存の第三者のライセンスおよび帰属表示に関する義務は引き続き適用されます。詳細は [LICENSE.md](../LICENSE.md) を参照してください。

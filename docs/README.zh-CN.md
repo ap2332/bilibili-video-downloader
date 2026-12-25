@@ -1,7 +1,7 @@
 # bilibili-video-downloader
 
 [![Release](https://img.shields.io/github/v/release/ap2332/bilibili-video-downloader)](https://github.com/ap2332/bilibili-video-downloader/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
+[![License: MIT + MIT-0 or 0BSD](https://img.shields.io/badge/License-MIT%20%2B%20%28MIT--0%20OR%200BSD%29-blue)](../LICENSE.md)
 
 **语言：**
 [English](../README.md) |
@@ -43,4 +43,4 @@ pnpm build
 
 ## 许可证
 
-本项目采用 [MIT License](../LICENSE) 许可。
+[`lanyeeee/bilibili-video-downloader`](https://github.com/lanyeeee/bilibili-video-downloader) 的原始代码仍采用 [MIT 许可证](../LICENSE_lanyeeee.md)，须保留原有的版权及许可声明。本仓库新增的原创贡献可由使用者自行选择 [MIT No Attribution（MIT-0）](../LICENSE-mit-0.md) 或 [BSD Zero Clause（0BSD）](../LICENSE-0bsd.md) 授权。既有的第三方许可及署名义务仍然适用。完整说明见 [LICENSE.md](../LICENSE.md)。

@@ -1,6 +1,7 @@
 name: "publish"
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - "v*"
@@ -60,7 +61,8 @@ jobs:
       - name: Zip portable to release assets
         run: |
           cd src-tauri/target/release
-          7z a -tzip ../../../artifacts/${{ env.REPO_NAME }}_${{ env.VERSION }}_windows_x64_portable.zip ${{ env.REPO_NAME }}.exe com.lanyeeee.bilibili-video-downloader-ffmpeg.exe
+          Copy-Item ../../../LICENSE*.md .
+          7z a -tzip ../../../artifacts/${{ env.REPO_NAME }}_${{ env.VERSION }}_windows_x64_portable.zip ${{ env.REPO_NAME }}.exe com.lanyeeee.bilibili-video-downloader-ffmpeg.exe LICENSE*.md
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -113,7 +115,8 @@ jobs:
       - name: Zip portable to release assets
         run: |
           cd src-tauri/target/release
-          tar -czf ../../../artifacts/${{ env.REPO_NAME }}_${{ env.VERSION }}_linux_amd64_portable.tar.gz ${{ env.REPO_NAME }} com.lanyeeee.bilibili-video-downloader-ffmpeg
+          cp ../../../LICENSE*.md .
+          tar -czf ../../../artifacts/${{ env.REPO_NAME }}_${{ env.VERSION }}_linux_amd64_portable.tar.gz ${{ env.REPO_NAME }} com.lanyeeee.bilibili-video-downloader-ffmpeg LICENSE*.md
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -211,9 +214,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('v{0}', needs.windows-build.outputs.VERSION) }}
+          target_commitish: ${{ github.sha }}
           name: Desktop App v${{ needs.windows-build.outputs.VERSION }}
           body: |
-            Take a look at the assets to download and install this app.
+            Download the installer or portable archive for your platform.
+            Windows x64: EXE installer or portable ZIP (extract before running).
+            Linux x64: DEB, RPM, or portable TAR.GZ.
+            macOS: DMG for Apple Silicon or Intel.
+            Licensing: upstream code MIT; new original contributions MIT-0 OR 0BSD. See the included license notices.
           files: |
             artifacts/windows/*
             artifacts/linux/*

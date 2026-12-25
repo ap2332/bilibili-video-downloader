@@ -1,7 +1,7 @@
 # bilibili-video-downloader
 
 [![Release](https://img.shields.io/github/v/release/ap2332/bilibili-video-downloader)](https://github.com/ap2332/bilibili-video-downloader/releases)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](../LICENSE)
+[![License: MIT + MIT-0 or 0BSD](https://img.shields.io/badge/License-MIT%20%2B%20%28MIT--0%20OR%200BSD%29-blue)](../LICENSE.md)
 
 **언어:**
 [English](../README.md) |
@@ -37,4 +37,4 @@ pnpm build
 
 ## 라이선스
 
-[MIT License](../LICENSE)를 따릅니다. 제3자 라이선스 및 저작자 표시 요구 사항을 준수해야 할 수 있습니다.
+[`lanyeeee/bilibili-video-downloader`](https://github.com/lanyeeee/bilibili-video-downloader)의 원본 코드는 계속 [MIT 라이선스](../LICENSE_lanyeeee.md)를 따르며, 저작권 및 허가 고지를 유지해야 합니다. 이 저장소의 새 독자적 기여분은 [MIT No Attribution (MIT-0)](../LICENSE-mit-0.md) 또는 [BSD Zero Clause (0BSD)](../LICENSE-0bsd.md) 중 원하는 라이선스를 선택하여 사용할 수 있습니다. 기존 제3자 라이선스 및 저작자 표시 의무는 계속 적용됩니다. 자세한 내용은 [LICENSE.md](../LICENSE.md)를 참조하세요.
