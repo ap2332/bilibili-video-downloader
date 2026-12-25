@@ -1,0 +1,63 @@
+name: Recover v0.2.5 release assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  recover-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download verified Windows artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-assets
+          path: artifacts/windows
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 51797910070
+      - name: Download verified Linux artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: linux-assets
+          path: artifacts/linux
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: 51797910070
+      - name: Validate all five release files
+        run: |
+          set -euo pipefail
+          prefix=bilibili-video-downloader_0.2.5
+          for file in artifacts/windows/${prefix}_windows_x64.exe artifacts/windows/${prefix}_windows_x64_portable.zip artifacts/linux/${prefix}_linux_amd64.deb artifacts/linux/${prefix}_linux_amd64.rpm artifacts/linux/${prefix}_linux_amd64_portable.tar.gz; do
+            test -s "$file"
+            sha256sum "$file"
+          done
+          unzip -t artifacts/windows/${prefix}_windows_x64_portable.zip
+          unzip -l artifacts/windows/${prefix}_windows_x64_portable.zip
+          tar -tzf artifacts/linux/${prefix}_linux_amd64_portable.tar.gz
+      - name: Create release draft from successful build
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.2.5
+          target_commitish: f7890e15c5b2e3017628080047dc19fbd05a1c60
+          name: Desktop App v0.2.5
+          draft: true
+          prerelease: false
+          fail_on_unmatched_files: true
+          body: |
+            Download the installer or portable archive for your platform.
+
+            - Windows x64: EXE installer or portable ZIP (extract before running).
+            - Linux x64: DEB, RPM, or portable TAR.GZ.
+            - macOS: builds are not yet available because hosted macOS runners could not be allocated.
+
+            Licensing: upstream code MIT; new original contributions MIT-0 OR 0BSD. See the included license notices.
+
+            Built from commit f7890e15c5b2e3017628080047dc19fbd05a1c60 in Actions run 51797910070.
+          files: |
+            artifacts/windows/bilibili-video-downloader_0.2.5_windows_x64.exe
+            artifacts/windows/bilibili-video-downloader_0.2.5_windows_x64_portable.zip
+            artifacts/linux/bilibili-video-downloader_0.2.5_linux_amd64.deb
+            artifacts/linux/bilibili-video-downloader_0.2.5_linux_amd64.rpm
+            artifacts/linux/bilibili-video-downloader_0.2.5_linux_amd64_portable.tar.gz
