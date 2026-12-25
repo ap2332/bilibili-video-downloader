@@ -45,7 +45,7 @@ function handleDownloadClick(aid: number, cid: number, event: MouseEvent) {
           size="tiny"
           type="primary"
           @click="handleDownloadClick(episodeInfo.aid, page.cid, $event)">
-          下载该分P
+          下載該分P
         </n-button>
       </div>
     </div>

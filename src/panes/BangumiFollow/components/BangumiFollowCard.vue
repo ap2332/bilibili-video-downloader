@@ -40,7 +40,7 @@ function playDownloadAnimation() {
 
   if (from instanceof Element && to !== undefined && to !== null) {
     if (isElementInViewport(rootDivRef.value)) {
-      // 只有卡片在视口内才播放动画
+      // 只有卡片在視口內才播放動畫
       playTaskToQueueAnimation(from, to)
     }
   }
@@ -72,17 +72,17 @@ defineExpose({ playDownloadAnimation, ep: props.ep })
     </div>
 
     <div class="flex gap-1 items-center mt-2">
-      <IconButton title="在浏览器中打开" :href="`https://www.bilibili.com/bangumi/play/ss${ep.season_id}`">
+      <IconButton title="在瀏覽器中開啟" :href="`https://www.bilibili.com/bangumi/play/ss${ep.season_id}`">
         <PhGoogleChromeLogo :size="24" />
       </IconButton>
-      <IconButton title="在下载器内搜索" @click="searchPaneRef?.search(`ss${props.ep.season_id}`, 'Bangumi')">
+      <IconButton title="在下載器內搜尋" @click="searchPaneRef?.search(`ss${props.ep.season_id}`, 'Bangumi')">
         <PhMagnifyingGlass :size="24" />
       </IconButton>
       <IconButton
         v-if="downloadEpisode !== undefined"
         ref="downloadButtonRef"
         class="ml-auto"
-        title="一键下载"
+        title="一鍵下載"
         @click="handleDownloadClick">
         <PhDownloadSimple :size="24" />
       </IconButton>

@@ -186,21 +186,21 @@ const { downloadEpisode, checkboxChecked, handleCheckboxClick, handleContextMenu
 )
 
 async function downloadNormalEpisode(aid: number) {
-  // 获取普通视频信息，用于创建下载任务
+  // 獲取普通影片資訊，用於建立下載任務
   const result = await commands.getNormalInfo({ Aid: aid })
   if (result.status === 'error') {
     console.error(result.error)
     return
   }
-  // 创建下载任务
+  // 建立下載任務
   await commands.createDownloadTasks({ Normal: { info: result.data, aid_cid_pairs: [[aid, null]] } })
 }
 
 async function downloadCheckedEpisodes() {
   for (const aid of checkedIds.value) {
-    // 创建下载任务
+    // 建立下載任務
     await downloadNormalEpisode(aid)
-    // 播放下载动画
+    // 播放下載動畫
     const card = historyCardRefsMap.value.get(aid)
     if (card !== undefined) {
       card.playDownloadAnimation()
@@ -252,22 +252,22 @@ function useFavCard(
   <div class="flex flex-col h-full select-none overflow-auto">
     <n-input-group class="box-border px-2 pt-2">
       <FloatLabelInput
-        label="搜索标题/up主昵称"
+        label="搜尋標題/up主暱稱"
         size="small"
         v-model:value="searchInput"
         clearable
         @keydown.enter="getHistory(1)" />
       <n-popover trigger="click" :show-arrow="false">
         <template #trigger>
-          <n-select class="w-20%" :show="false" default-value="更多筛选" size="small" />
+          <n-select class="w-20%" :show="false" default-value="更多篩選" size="small" />
         </template>
         <div class="w-155">
           <n-tabs class="w-111.5" type="segment" size="small" v-model:value="durationTabName">
-            <n-tab name="all">全部时长</n-tab>
-            <n-tab name="<10">10分钟以下</n-tab>
-            <n-tab name="10-30">10-30分钟</n-tab>
-            <n-tab name="30-60">30-60分钟</n-tab>
-            <n-tab name=">60">60分钟以上</n-tab>
+            <n-tab name="all">全部時長</n-tab>
+            <n-tab name="<10">10分鐘以下</n-tab>
+            <n-tab name="10-30">10-30分鐘</n-tab>
+            <n-tab name="30-60">30-60分鐘</n-tab>
+            <n-tab name=">60">60分鐘以上</n-tab>
           </n-tabs>
           <div class="flex items-center">
             <n-tabs
@@ -276,10 +276,10 @@ function useFavCard(
               size="small"
               v-model:value="startTimeTabName"
               @before-leave="(tabName: StartTimeTabName) => tabName !== 'date-picker'">
-              <n-tab name="all">全部时间</n-tab>
+              <n-tab name="all">全部時間</n-tab>
               <n-tab name="today">今天</n-tab>
               <n-tab name="yesterday">昨天</n-tab>
-              <n-tab name="week">近一周</n-tab>
+              <n-tab name="week">近一週</n-tab>
               <n-tab class="cursor-default!" name="date-picker">
                 <n-date-picker
                   size="small"
@@ -291,9 +291,9 @@ function useFavCard(
             </n-tabs>
           </div>
           <n-tabs class="w-111.5" type="segment" size="small" v-model:value="selectedDeviceType">
-            <n-tab name="All">全部设备</n-tab>
+            <n-tab name="All">全部裝置</n-tab>
             <n-tab name="PC">PC</n-tab>
-            <n-tab name="Mobile">手机</n-tab>
+            <n-tab name="Mobile">手機</n-tab>
             <n-tab name="TV">平板</n-tab>
             <n-tab name="Pad">TV</n-tab>
           </n-tabs>
@@ -310,7 +310,7 @@ function useFavCard(
 
     <SelectionArea ref="selectionAreaRef" :options="selectionOptions" @move="updateSelectedIds" @start="unselectAll" />
     <div class="history-panel-selection-container flex flex-col flex-1 px-2 overflow-auto" @contextmenu="showDropdown">
-      <div class="animate-pulse text-violet">左键拖动进行框选，右键打开菜单</div>
+      <div class="animate-pulse text-violet">左鍵拖動進行框選，右鍵開啟選單</div>
       <div class="flex flex-wrap gap-2">
         <template v-for="historyDetail in historyInfo.list" :key="historyDetail.kid">
           <HistoryCard
@@ -330,7 +330,7 @@ function useFavCard(
             :search="searchPaneRef?.search" />
 
           <HistoryCard
-            v-else-if="historyDetail.badge === '课堂'"
+            v-else-if="historyDetail.badge === '課堂'"
             ref="historyCardRefs"
             class="border border-solid border-transparent hover:border-gray-3"
             episode-type="Cheese"
@@ -350,7 +350,7 @@ function useFavCard(
 
     <div class="flex gap-2 m-2 box-border">
       <n-pagination :page-count="pageCount" :page="currentPage" @update:page="getHistory($event)" />
-      <n-button class="ml-auto" size="small" type="primary" @click="downloadCheckedEpisodes">下载勾选视频</n-button>
+      <n-button class="ml-auto" size="small" type="primary" @click="downloadCheckedEpisodes">下載勾選影片</n-button>
     </div>
 
     <n-dropdown

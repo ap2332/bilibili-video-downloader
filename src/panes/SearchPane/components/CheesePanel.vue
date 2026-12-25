@@ -119,7 +119,7 @@ watch(
 )
 
 async function downloadCheckedEpisodes() {
-  // 创建下载任务
+  // 建立下載任務
   const epIdsToDownload = Array.from(checkedIds.value)
   await commands.createDownloadTasks({
     Cheese: {
@@ -127,7 +127,7 @@ async function downloadCheckedEpisodes() {
       info: props.cheeseResult.info,
     },
   })
-  // 播放下载动画
+  // 播放下載動畫
   for (const epId of epIdsToDownload) {
     const card = episodeCardRefsMap.value.get(epId)
     console.log(card)
@@ -144,7 +144,7 @@ async function downloadCheckedEpisodes() {
     <div
       class="cheese-panel-selection-container flex flex-col flex-1 px-2 pt-0 overflow-auto"
       @contextmenu="showDropdown">
-      <div class="animate-pulse text-violet">左键拖动进行框选，右键打开菜单</div>
+      <div class="animate-pulse text-violet">左鍵拖動進行框選，右鍵開啟選單</div>
       <div class="flex flex-wrap gap-2">
         <EpisodeCard
           ref="episodeCardRefs"
@@ -164,9 +164,9 @@ async function downloadCheckedEpisodes() {
 
     <div class="p-2 ml-auto">
       <n-button class="mr-2" size="small" @click="collectionCardShowing = !collectionCardShowing">
-        {{ collectionCardShowing ? '隐藏合集' : '显示合集' }}
+        {{ collectionCardShowing ? '隱藏合集' : '顯示合集' }}
       </n-button>
-      <n-button size="small" type="primary" @click="downloadCheckedEpisodes">下载勾选视频</n-button>
+      <n-button size="small" type="primary" @click="downloadCheckedEpisodes">下載勾選影片</n-button>
     </div>
     <n-collapse-transition :show="collectionCardShowing">
       <CollectionCard

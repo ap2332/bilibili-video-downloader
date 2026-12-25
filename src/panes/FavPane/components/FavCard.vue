@@ -35,9 +35,9 @@ const openInBrowserHref = computed<string | undefined>(() => {
 
 const hint = computed<string | undefined>(() => {
   if (props.media.type === 12) {
-    return '不支持音乐下载'
+    return '不支援音樂下載'
   } else if (props.media.type === 24) {
-    return '下载请点击左下角放大镜按钮'
+    return '下載請點選左下角放大鏡按鈕'
   }
   return undefined
 })
@@ -61,7 +61,7 @@ function playDownloadAnimation() {
 
   if (from instanceof Element && to !== undefined && to !== null) {
     if (isElementInViewport(rootDivRef.value)) {
-      // 只有卡片在视口内才播放动画
+      // 只有卡片在視口內才播放動畫
       playTaskToQueueAnimation(from, to)
     }
   }
@@ -93,8 +93,8 @@ defineExpose({ playDownloadAnimation, media: props.media })
       class="absolute top-6 left-6 z-1 backdrop-blur-2"
       :checked="checkboxChecked(media)"
       :on-click="() => handleCheckboxClick?.(media)" />
-    <div v-if="media.type === 24" class="absolute top-6 right-6 z-1 bg-[#ff6699] text-white px-1 rounded">番剧</div>
-    <div v-else-if="media.type === 12" class="absolute top-6 right-6 z-1 bg-green-5 text-white px-1 rounded">音乐</div>
+    <div v-if="media.type === 24" class="absolute top-6 right-6 z-1 bg-[#ff6699] text-white px-1 rounded">番劇</div>
+    <div v-else-if="media.type === 12" class="absolute top-6 right-6 z-1 bg-green-5 text-white px-1 rounded">音樂</div>
     <img
       class="w-200px h-125px rounded-lg object-cover lazyload"
       :data-src="`${ensureHttps(media.cover)}@672w_378h_1c.webp`"
@@ -117,23 +117,23 @@ defineExpose({ playDownloadAnimation, media: props.media })
       </a>
       <div v-else class="truncate text-ellipsis">{{ media.intro }}</div>
 
-      <span class="ml-auto flex-shrink-0" title="收藏时间">
+      <span class="ml-auto flex-shrink-0" title="收藏時間">
         <n-time unix type="date" :time="media.fav_time" />
       </span>
     </div>
 
     <div class="flex gap-1 items-center">
-      <IconButton title="在浏览器中打开" :href="openInBrowserHref">
+      <IconButton title="在瀏覽器中開啟" :href="openInBrowserHref">
         <PhGoogleChromeLogo :size="24" />
       </IconButton>
-      <IconButton v-if="search !== undefined" title="在下载器内搜索" @click="searchInSearchPane">
+      <IconButton v-if="search !== undefined" title="在下載器內搜尋" @click="searchInSearchPane">
         <PhMagnifyingGlass :size="24" />
       </IconButton>
       <IconButton
         v-if="props.downloadEpisode !== undefined"
         ref="downloadButtonRef"
         class="ml-auto"
-        title="一键下载"
+        title="一鍵下載"
         @click="handleDownloadClick">
         <PhDownloadSimple :size="24" />
       </IconButton>

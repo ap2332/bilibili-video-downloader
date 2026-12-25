@@ -43,7 +43,7 @@ const currentPageProgresses = computed<[string, DeepReadonly<ProgressData>][]>((
 })
 
 watchEffect(() => {
-  // 保证selectedIds中的任务ID都在completedProgresses中
+  // 保證selectedIds中的任務ID都在completedProgresses中
   const completedIds = new Set(completedProgresses.value.map(([taskId]) => taskId))
   for (const taskId of selectedIds.value) {
     if (!completedIds.has(taskId)) {
@@ -85,7 +85,7 @@ function useDropdown() {
   const dropdownShowing = ref<boolean>(false)
   const dropdownOptions: DropdownOption[] = [
     {
-      label: '全选',
+      label: '全選',
       key: 'check all',
       icon: () => (
         <NIcon size="20">
@@ -100,7 +100,7 @@ function useDropdown() {
       },
     },
     {
-      label: '重来',
+      label: '重來',
       key: 'restart',
       icon: () => (
         <NIcon size="20">
@@ -115,7 +115,7 @@ function useDropdown() {
       },
     },
     {
-      label: '删除',
+      label: '刪除',
       key: 'delete',
       icon: () => (
         <NIcon size="20">
@@ -158,7 +158,7 @@ defineExpose({
   <div class="h-full flex flex-col overflow-auto">
     <SelectionArea ref="selectionAreaRef" :options="selectionOptions" @move="updateSelectedIds" @start="unselectAll" />
     <div class="completed-progresses-selection-container h-full flex flex-col px-2" @contextmenu="showDropdown">
-      <div class="animate-pulse text-violet">左键拖动进行框选，右键打开菜单</div>
+      <div class="animate-pulse text-violet">左鍵拖動進行框選，右鍵開啟選單</div>
 
       <DownloadProgress
         v-for="[taskId, p] in currentPageProgresses"

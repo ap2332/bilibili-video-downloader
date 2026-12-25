@@ -8,10 +8,10 @@ const store = useStore()
 <template>
   <div v-if="store.config !== undefined" class="flex flex-col gap-row-2">
     <n-tooltip placement="left" trigger="hover">
-      弹幕使用的字体名称
+      彈幕使用的字型名稱
       <template #trigger>
         <n-input-group class="box-border">
-          <n-input-group-label size="small">字体</n-input-group-label>
+          <n-input-group-label size="small">字型</n-input-group-label>
           <n-input class="w-full" v-model:value="store.config.danmaku_config.font" size="small" />
         </n-input-group>
       </template>
@@ -19,10 +19,10 @@ const store = useStore()
 
     <div class="flex items-center gap-2 whitespace-nowrap">
       <n-tooltip placement="left" trigger="hover">
-        弹幕字体大小
+        彈幕字型大小
         <template #trigger>
           <n-input-group class="box-border">
-            <n-input-group-label size="small">字体大小</n-input-group-label>
+            <n-input-group-label size="small">字型大小</n-input-group-label>
             <n-input-number
               class="w-full"
               v-model:value="store.config.danmaku_config.font_size"
@@ -38,10 +38,10 @@ const store = useStore()
     </div>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      弹幕的描边宽度，单位为像素
+      彈幕的描邊寬度，單位為畫素
       <template #trigger>
         <n-input-group class="box-border">
-          <n-input-group-label size="small">描边宽度</n-input-group-label>
+          <n-input-group-label size="small">描邊寬度</n-input-group-label>
           <n-input-number
             class="w-full"
             v-model:value="store.config.danmaku_config.outline"
@@ -54,7 +54,7 @@ const store = useStore()
     </n-tooltip>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      弹幕的不透明度，越小越透明，越大越不透明
+      彈幕的不透明度，越小越透明，越大越不透明
       <template #trigger>
         <n-input-group class="box-border">
           <n-input-group-label size="small">不透明度</n-input-group-label>
@@ -71,10 +71,10 @@ const store = useStore()
     </n-tooltip>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      弹幕在屏幕上的【持续时间】，单位为秒，可以有小数
+      彈幕在螢幕上的【持續時間】，單位為秒，可以有小數
       <template #trigger>
         <n-input-group class="box-border">
-          <n-input-group-label size="small">在屏幕上的持续时间</n-input-group-label>
+          <n-input-group-label size="small">在螢幕上的持續時間</n-input-group-label>
           <n-input-number
             class="w-full"
             v-model:value="store.config.danmaku_config.duration"
@@ -87,10 +87,10 @@ const store = useStore()
     </n-tooltip>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      【正常弹幕的屏幕填充占比】，默认为 0.5，即半个屏幕
+      【正常彈幕的螢幕填充佔比】，預設為 0.5，即半個螢幕
       <template #trigger>
         <n-input-group class="box-border">
-          <n-input-group-label size="small">显示区域</n-input-group-label>
+          <n-input-group-label size="small">顯示區域</n-input-group-label>
           <n-input-number
             class="w-full"
             v-model:value="store.config.danmaku_config.float_percentage"
@@ -104,12 +104,12 @@ const store = useStore()
     </n-tooltip>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      <div>是一个比例数，用来计算平衡不同字体的宽度</div>
-      <div>有的字体比较粗、比较宽，可以适当调大（如 1.4、1.6）</div>
-      <div>有的字体比较细、比较窄，可以适当调小（如 1.0、1.2）</div>
+      <div>是一個比例數，用來計算平衡不同字型的寬度</div>
+      <div>有的字型比較粗、比較寬，可以適當調大（如 1.4、1.6）</div>
+      <div>有的字型比較細、比較窄，可以適當調小（如 1.0、1.2）</div>
       <template #trigger>
         <n-input-group class="box-border">
-          <n-input-group-label size="small">宽度乘子</n-input-group-label>
+          <n-input-group-label size="small">寬度乘子</n-input-group-label>
           <n-input-number
             class="w-full"
             v-model:value="store.config.danmaku_config.width_ratio"
@@ -122,10 +122,10 @@ const store = useStore()
     </n-tooltip>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      用来调整弹幕时间的水平距离，单位是像素，如果想拉开弹幕之间的距离，可以调大
+      用來調整彈幕時間的水平距離，單位是畫素，如果想拉開彈幕之間的距離，可以調大
       <template #trigger>
         <n-input-group class="box-border">
-          <n-input-group-label size="small">最小水平间距</n-input-group-label>
+          <n-input-group-label size="small">最小水平間距</n-input-group-label>
           <n-input-number
             class="w-full"
             v-model:value="store.config.danmaku_config.horizontal_gap"
@@ -138,7 +138,7 @@ const store = useStore()
     </n-tooltip>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      计算弹幕高度的数值，即【行高度/行间距】。数值越大，弹幕的垂直距离越大
+      計算彈幕高度的數值，即【行高度/行間距】。數值越大，彈幕的垂直距離越大
       <template #trigger>
         <n-input-group class="box-border">
           <n-input-group-label size="small">行高</n-input-group-label>
@@ -154,10 +154,10 @@ const store = useStore()
     </n-tooltip>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      弹幕时间轴偏移，大于0 会让弹幕延后，小于0 会让弹幕提前，单位为秒
+      彈幕時間軸偏移，大於0 會讓彈幕延後，小於0 會讓彈幕提前，單位為秒
       <template #trigger>
         <n-input-group class="box-border">
-          <n-input-group-label size="small">延后</n-input-group-label>
+          <n-input-group-label size="small">延後</n-input-group-label>
           <n-input-number
             class="w-full"
             v-model:value="store.config.danmaku_config.time_offset"
@@ -169,11 +169,11 @@ const store = useStore()
     </n-tooltip>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      渲染的屏幕分辨率，这个并不会影响渲染区域的大小，只影响字体的相对大小，
-      <span class="text-blue">没有特殊原因不用改</span>
+      渲染的螢幕解析度，這個並不會影響渲染區域的大小，隻影響字型的相對大小，
+      <span class="text-blue">沒有特殊原因不用改</span>
       <template #trigger>
         <n-input-group class="box-border">
-          <n-input-group-label size="small">屏幕宽度</n-input-group-label>
+          <n-input-group-label size="small">螢幕寬度</n-input-group-label>
           <n-input-number
             class="w-full"
             v-model:value="store.config.danmaku_config.width"
@@ -186,11 +186,11 @@ const store = useStore()
     </n-tooltip>
 
     <n-tooltip placement="left" trigger="hover" class="w-20vw">
-      渲染的屏幕分辨率，这个并不会影响渲染区域的大小，只影响字体的相对大小，
-      <span class="text-blue">没有特殊原因不用改</span>
+      渲染的螢幕解析度，這個並不會影響渲染區域的大小，隻影響字型的相對大小，
+      <span class="text-blue">沒有特殊原因不用改</span>
       <template #trigger>
         <n-input-group class="box-border">
-          <n-input-group-label size="small">屏幕高度</n-input-group-label>
+          <n-input-group-label size="small">螢幕高度</n-input-group-label>
           <n-input-number
             class="w-full"
             v-model:value="store.config.danmaku_config.height"

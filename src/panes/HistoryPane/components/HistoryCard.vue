@@ -36,7 +36,7 @@ const openInBrowserHref = computed<string | undefined>(() => {
 
 const downloadHint = computed<string | undefined>(() => {
   if (props.episodeType !== 'Normal') {
-    return '下载请点击左下角放大镜按钮'
+    return '下載請點選左下角放大鏡按鈕'
   }
   return undefined
 })
@@ -105,7 +105,7 @@ function playDownloadAnimation() {
 
   if (from instanceof Element && to !== undefined && to !== null) {
     if (isElementInViewport(rootDivRef.value)) {
-      // 只有卡片在视口内才播放动画
+      // 只有卡片在視口內才播放動畫
       playTaskToQueueAnimation(from, to)
     }
   }
@@ -171,23 +171,23 @@ defineExpose({ playDownloadAnimation, historyDetail: props.historyDetail })
         <div class="truncate text-ellipsis" :title="subTitle">{{ subTitle }}</div>
       </a>
 
-      <span class="ml-auto flex-shrink-0" title="上次观看时间">
+      <span class="ml-auto flex-shrink-0" title="上次觀看時間">
         <n-time unix :format="timeFormat" :time="historyDetail.view_at" />
       </span>
     </div>
 
     <div class="flex gap-1 items-center">
-      <IconButton title="在浏览器中打开" :href="openInBrowserHref">
+      <IconButton title="在瀏覽器中開啟" :href="openInBrowserHref">
         <PhGoogleChromeLogo :size="24" />
       </IconButton>
-      <IconButton v-if="search !== undefined" title="在下载器内搜索" @click="searchInSearchPane">
+      <IconButton v-if="search !== undefined" title="在下載器內搜尋" @click="searchInSearchPane">
         <PhMagnifyingGlass :size="24" />
       </IconButton>
       <IconButton
         v-if="props.downloadEpisode !== undefined"
         ref="downloadButtonRef"
         class="ml-auto"
-        title="一键下载"
+        title="一鍵下載"
         @click="handleDownloadClick">
         <PhDownloadSimple :size="24" />
       </IconButton>

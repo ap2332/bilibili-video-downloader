@@ -33,7 +33,7 @@ watch(
       console.error(result.error)
       return
     }
-    message.success('保存配置成功')
+    message.success('儲存配置成功')
   },
   { deep: true },
 )
@@ -55,19 +55,19 @@ async function showConfigInFileManager() {
     <n-dialog :showIcon="false" content-style="" @close="showing = false">
       <div class="flex flex-col gap-row-2">
         <n-tabs class="h-full settings-tabs" v-model:value="currentTabName" type="line" size="small" animated>
-          <n-tab-pane name="download_settings" tab="下载内容">
+          <n-tab-pane name="download_settings" tab="下載內容">
             <DownloadSettings />
           </n-tab-pane>
           <n-tab-pane name="fmt_settings" tab="命名格式">
             <FmtSettings />
           </n-tab-pane>
-          <n-tab-pane name="ass_danmaku_settings" tab="ass弹幕">
+          <n-tab-pane name="ass_danmaku_settings" tab="ass彈幕">
             <AssDanmakuSettings />
           </n-tab-pane>
-          <n-tab-pane name="network_settings" tab="网络">
+          <n-tab-pane name="network_settings" tab="網路">
             <NetworkSettings />
           </n-tab-pane>
-          <n-tab-pane name="plugin_settings" tab="插件">
+          <n-tab-pane name="plugin_settings" tab="外掛">
             <PluginSettings />
           </n-tab-pane>
         </n-tabs>
@@ -77,7 +77,7 @@ async function showConfigInFileManager() {
           class="ml-auto mt-2"
           size="small"
           @click="showConfigInFileManager">
-          打开配置目录
+          開啟配置目錄
         </n-button>
       </div>
     </n-dialog>

@@ -134,14 +134,14 @@ async function addPluginByPath(pluginPath: string) {
     return
   }
 
-  message.success(`添加插件成功: ${filename}`)
+  message.success(`新增外掛成功: ${filename}`)
 }
 
 async function addPluginsByPaths(pluginPaths: string[]) {
   for (const pluginPath of pluginPaths) {
     const filename = getFileName(pluginPath)
     if (!isPluginDynamicLibrary(pluginPath)) {
-      message.warning(`跳过非插件文件: ${filename}`)
+      message.warning(`跳過非外掛檔案: ${filename}`)
       continue
     }
 
@@ -200,7 +200,7 @@ const PluginCard = defineComponent({
         }
 
         expandedPluginIds.value.delete(pluginPath)
-        message.success('卸载插件成功')
+        message.success('解除安裝外掛成功')
       }
 
       async function updateEnabled(pluginPath: string, enabled: boolean) {
@@ -244,13 +244,13 @@ const PluginCard = defineComponent({
       function getRuntimeStatusMeta(status: PluginInfo['runtime_status']): { text: string; type: TagType } {
         switch (status) {
           case 'Loaded':
-            return { text: '已加载', type: 'success' }
+            return { text: '已載入', type: 'success' }
           case 'Disabled':
-            return { text: '未启用', type: 'warning' }
+            return { text: '未啟用', type: 'warning' }
           case 'LoadFailed':
-            return { text: '加载失败', type: 'error' }
+            return { text: '載入失敗', type: 'error' }
           case 'Unknown':
-            return { text: '待加载', type: 'info' }
+            return { text: '待載入', type: 'info' }
         }
       }
 
@@ -294,7 +294,7 @@ const PluginCard = defineComponent({
                 </div>
 
                 <div class="text-xs break-all">
-                  <span class="font-bold">路径:</span>
+                  <span class="font-bold">路徑:</span>
                   <span class="ml-1">{props.pluginInfo.path}</span>
                 </div>
 
@@ -308,7 +308,7 @@ const PluginCard = defineComponent({
                 </div>
 
                 <div class="flex items-center gap-1">
-                  <span class="text-xs font-bold">失败策略:</span>
+                  <span class="text-xs font-bold">失敗策略:</span>
                   <NTag size="small" type={failurePolicy.type}>
                     {failurePolicy.text}
                   </NTag>
@@ -318,7 +318,7 @@ const PluginCard = defineComponent({
 
             <div class="flex gap-4">
               <div class="flex items-center gap-2">
-                <span class="text-sm">启用</span>
+                <span class="text-sm">啟用</span>
                 <NSwitch
                   size="small"
                   value={props.pluginInfo.enabled}
@@ -327,7 +327,7 @@ const PluginCard = defineComponent({
               </div>
 
               <div class="flex items-center gap-2">
-                <span class="text-sm">优先级</span>
+                <span class="text-sm">優先順序</span>
                 <NInputNumber
                   class="w-26"
                   size="small"
@@ -340,7 +340,7 @@ const PluginCard = defineComponent({
 
             <div class="flex w-full items-center gap-2">
               <NButton size="small" onClick={() => toggleAdvanced(props.pluginInfo.path)}>
-                {advancedShowing ? '隐藏高级信息' : '显示高级信息'}
+                {advancedShowing ? '隱藏高階資訊' : '顯示高階資訊'}
               </NButton>
 
               <NButton
@@ -349,7 +349,7 @@ const PluginCard = defineComponent({
                 type="error"
                 ghost
                 onClick={() => uninstallPlugin(props.pluginInfo.path)}>
-                卸载
+                解除安裝
               </NButton>
             </div>
           </div>
@@ -362,7 +362,7 @@ const PluginCard = defineComponent({
 
 <template>
   <div class="flex flex-col gap-row-2">
-    <n-empty v-if="sortedPluginInfos.length === 0" description="暂无插件，点击 添加插件 按钮导入插件" />
+    <n-empty v-if="sortedPluginInfos.length === 0" description="暫無外掛，點選 新增外掛 按鈕匯入外掛" />
     <div v-else class="flex flex-col gap-2 max-h-60vh overflow-auto overflow-x-hidden pr-1">
       <PluginCard v-for="pluginInfo in sortedPluginInfos" :key="pluginInfo.path" :plugin-info="pluginInfo" />
     </div>
@@ -378,12 +378,12 @@ const PluginCard = defineComponent({
               <PhPlusCircle />
             </n-icon>
           </template>
-          添加插件
+          新增外掛
         </n-button>
-        <span class="text-xs text-gray-6">也可以拖入此处导入</span>
+        <span class="text-xs text-gray-6">也可以拖入此處匯入</span>
       </div>
 
-      <n-button class="ml-auto" size="small" @click="showPluginConfigInFileManager">打开配置目录</n-button>
+      <n-button class="ml-auto" size="small" @click="showPluginConfigInFileManager">開啟配置目錄</n-button>
     </div>
   </div>
 </template>

@@ -128,14 +128,14 @@ watch(
 async function downloadCheckedEpisodes() {
   const currentSectionAids = new Set(currentSection.value.episodes.map((ep) => ep.aid))
   const aidsToDownload = Array.from(checkedIds.value).filter((aid) => currentSectionAids.has(aid))
-  // 创建下载任务
+  // 建立下載任務
   await commands.createDownloadTasks({
     Normal: {
       info: props.normalResult,
       aid_cid_pairs: aidsToDownload.map((aid) => [aid, null]),
     },
   })
-  // 播放下载动画
+  // 播放下載動畫
   for (const aid of aidsToDownload) {
     const card = episodeCardRefsMap.value.get(aid)
     if (card !== undefined) {
@@ -151,7 +151,7 @@ async function downloadCheckedEpisodes() {
     <div
       class="normal-season-panel-selection-container flex flex-col flex-1 px-2 pt-0 overflow-auto"
       @contextmenu="showDropdown">
-      <div class="animate-pulse text-violet">左键拖动进行框选，右键打开菜单，滚轮可以滚动底部的标签</div>
+      <div class="animate-pulse text-violet">左鍵拖動進行框選，右鍵開啟選單，滾輪可以滾動底部的標籤</div>
       <div class="flex flex-wrap gap-2">
         <EpisodeCard
           ref="episodeCardRefs"
@@ -180,9 +180,9 @@ async function downloadCheckedEpisodes() {
 
       <template #suffix>
         <n-button class="ml-auto mb-2" size="small" @click="collectionCardShowing = !collectionCardShowing">
-          {{ collectionCardShowing ? '隐藏合集' : '显示合集' }}
+          {{ collectionCardShowing ? '隱藏合集' : '顯示合集' }}
         </n-button>
-        <n-button class="mx-2 mb-2" size="small" type="primary" @click="downloadCheckedEpisodes">下载勾选视频</n-button>
+        <n-button class="mx-2 mb-2" size="small" type="primary" @click="downloadCheckedEpisodes">下載勾選影片</n-button>
       </template>
     </n-tabs>
 

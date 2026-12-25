@@ -23,32 +23,32 @@ const uncompletedProgresses = computed<[string, DeepReadonly<ProgressData>][]>((
   Array.from(store.progresses.entries())
     .filter(([, { state }]) => state !== 'Completed')
     .sort((a, b) => {
-      // 下载中的任务排在最前面
+      // 下載中的任務排在最前面
       if (a[1].state === 'Downloading' && b[1].state !== 'Downloading') {
         return -1
       }
       if (b[1].state === 'Downloading' && a[1].state !== 'Downloading') {
         return 1
       }
-      // 其次是排队中的任务
+      // 其次是排隊中的任務
       if (a[1].state === 'Pending' && b[1].state !== 'Pending') {
         return -1
       }
       if (b[1].state === 'Pending' && a[1].state !== 'Pending') {
         return 1
       }
-      // 再其次是已开始的任务(即有进度的任务)
+      // 再其次是已開始的任務(即有進度的任務)
       if (a[1].taskIndicator !== '' && b[1].taskIndicator === '') {
         return -1
       }
       if (b[1].taskIndicator !== '' && a[1].taskIndicator === '') {
         return 1
       }
-      // 如果任务都已开始(即有进度的任务)，则按进度排序
+      // 如果任務都已開始(即有進度的任務)，則按進度排序
       if (a[1].taskIndicator !== '' && b[1].taskIndicator !== '') {
         return b[1].percentage - a[1].percentage
       }
-      // 上述条件都不满足时，按创建时间排序
+      // 上述條件都不滿足時，按建立時間排序
       return b[1].create_ts - a[1].create_ts
     }),
 )
@@ -71,7 +71,7 @@ const currentPageProgresses = computed<[string, DeepReadonly<ProgressData>][]>((
 })
 
 watchEffect(() => {
-  // 保证selectedIds中的任务ID都在uncompletedProgresses中
+  // 保證selectedIds中的任務ID都在uncompletedProgresses中
   const uncompletedIds = new Set(uncompletedProgresses.value.map(([taskId]) => taskId))
   for (const taskId of selectedIds.value) {
     if (!uncompletedIds.has(taskId)) {
@@ -113,7 +113,7 @@ function useDropdown() {
   const dropdownShowing = ref<boolean>(false)
   const dropdownOptions: DropdownOption[] = [
     {
-      label: '全选',
+      label: '全選',
       key: 'check all',
       icon: () => (
         <NIcon size="20">
@@ -128,7 +128,7 @@ function useDropdown() {
       },
     },
     {
-      label: '继续',
+      label: '繼續',
       key: 'resume',
       icon: () => (
         <NIcon size="20">
@@ -143,7 +143,7 @@ function useDropdown() {
       },
     },
     {
-      label: '暂停',
+      label: '暫停',
       key: 'pause',
       icon: () => (
         <NIcon size="20">
@@ -158,7 +158,7 @@ function useDropdown() {
       },
     },
     {
-      label: '重来',
+      label: '重來',
       key: 'restart',
       icon: () => (
         <NIcon size="20">
@@ -173,7 +173,7 @@ function useDropdown() {
       },
     },
     {
-      label: '删除',
+      label: '刪除',
       key: 'delete',
       icon: () => (
         <NIcon size="20">
@@ -218,7 +218,7 @@ defineExpose({
     <div class="h-full flex flex-col uncompleted-progresses-selection-container px-2" @contextmenu="showDropdown">
       <div class="flex">
         <span class="animate-pulse text-violet">
-          左键拖动进行框选，右键打开菜单，双击暂停/继续，失败的任务也可以继续
+          左鍵拖動進行框選，右鍵開啟選單，雙擊暫停/繼續，失敗的任務也可以繼續
         </span>
       </div>
 

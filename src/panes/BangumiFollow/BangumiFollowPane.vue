@@ -36,5 +36,5 @@ watch(
   <div v-if="bangumiFollowInfo !== undefined" class="h-full">
     <BangumiFollowPanel v-model:bangumi-follow-info="bangumiFollowInfo" />
   </div>
-  <n-empty v-else class="mt-2" description="请先登录" />
+  <n-empty v-else class="mt-2" description="請先登入" />
 </template>

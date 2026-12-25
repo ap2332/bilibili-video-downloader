@@ -30,5 +30,5 @@ watch(
   <div v-if="watchLaterInfo !== undefined" class="h-full">
     <WatchLaterPanel v-model:watch-later-info="watchLaterInfo" />
   </div>
-  <n-empty v-else class="mt-2" description="请先登录" />
+  <n-empty v-else class="mt-2" description="請先登入" />
 </template>

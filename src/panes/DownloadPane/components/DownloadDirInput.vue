@@ -34,7 +34,7 @@ async function selectDownloadDir() {
 
 <template>
   <n-input-group class="box-border" v-if="store.config !== undefined">
-    <n-input-group-label size="small">下载目录</n-input-group-label>
+    <n-input-group-label size="small">下載目錄</n-input-group-label>
     <n-input v-model:value="store.config.download_dir" size="small" readonly @click="selectDownloadDir" />
     <n-button class="w-10" size="small" @click="showDownloadDirInFileManager">
       <template #icon>

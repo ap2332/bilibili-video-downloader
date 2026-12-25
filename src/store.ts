@@ -27,15 +27,15 @@ export const useStore = defineStore('store', () => {
 })
 
 function useProgresses() {
-  // 内部的高频更新状态
+  // 內部的高頻更新狀態
   const _progresses = new Map<string, ProgressData>()
-  // 对外暴露的响应式状态
+  // 對外暴露的響應式狀態
   const progresses = ref<Map<string, ProgressData>>(new Map())
 
-  // 用于确保在同一渲染帧内只安排一次UI更新
+  // 用於確保在同一渲染幀內只安排一次UI更新
   let isUpdateScheduled = false
 
-  // 将 `_progresses` 的内容更新到 `progresses` 中，并触发重新渲染
+  // 將 `_progresses` 的內容更新到 `progresses` 中，並觸發重新渲染
   const updateProgressesOnFrame = () => {
     const newProgressesMap = new Map<string, ProgressData>()
 
@@ -55,13 +55,13 @@ function useProgresses() {
   }
 
   const updateProgresses = (updateFn: (progresses: Map<string, ProgressData>) => void) => {
-    // 使用传入的更新函数来修改 `_progresses`
+    // 使用傳入的更新函式來修改 `_progresses`
     updateFn(_progresses)
 
     if (!isUpdateScheduled) {
-      // 如果没有安排过UI更新，则安排一次
+      // 如果沒有安排過UI更新，則安排一次
       isUpdateScheduled = true
-      // 使用 `requestAnimationFrame` 调度 UI 更新
+      // 使用 `requestAnimationFrame` 排程 UI 更新
       requestAnimationFrame(updateProgressesOnFrame)
     }
   }

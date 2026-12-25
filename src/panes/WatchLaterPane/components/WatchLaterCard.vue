@@ -50,7 +50,7 @@ function playDownloadAnimation() {
 
   if (from instanceof Element && to !== undefined && to !== null) {
     if (isElementInViewport(rootDivRef.value)) {
-      // 只有卡片在视口内才播放动画
+      // 只有卡片在視口內才播放動畫
       playTaskToQueueAnimation(from, to)
     }
   }
@@ -76,7 +76,7 @@ defineExpose({ playDownloadAnimation, media: props.media })
   <div
     class="flex flex-col w-200px relative p-3 rounded-lg"
     @contextmenu="handleContextMenu?.(media)"
-    :title="media.redirect_url !== null ? '下载请点击左下角放大镜按钮' : undefined"
+    :title="media.redirect_url !== null ? '下載請點選左下角放大鏡按鈕' : undefined"
     ref="rootDivRef">
     <SimpleCheckbox
       v-if="media.redirect_url === null && handleCheckboxClick !== undefined && checkboxChecked !== undefined"
@@ -84,7 +84,7 @@ defineExpose({ playDownloadAnimation, media: props.media })
       :checked="checkboxChecked(media)"
       :on-click="() => handleCheckboxClick?.(media)" />
     <div v-if="media.redirect_url !== null" class="absolute top-6 right-6 z-1 bg-[#ff6699] text-white px-1 rounded">
-      番剧
+      番劇
     </div>
     <img
       class="w-200px h-125px rounded-lg object-cover lazyload"
@@ -105,22 +105,22 @@ defineExpose({ playDownloadAnimation, media: props.media })
         draggable="false">
         <div class="truncate text-ellipsis" :title="media.owner.name">{{ media.owner.name }}</div>
       </a>
-      <span class="ml-auto flex-shrink-0" title="发布时间">
+      <span class="ml-auto flex-shrink-0" title="釋出時間">
         <n-time unix type="date" :time="media.pubdate" />
       </span>
     </div>
 
     <div class="flex gap-1 items-center">
-      <IconButton title="在浏览器中打开" :href="openInBrowserHref">
+      <IconButton title="在瀏覽器中開啟" :href="openInBrowserHref">
         <PhGoogleChromeLogo :size="24" />
       </IconButton>
-      <IconButton v-if="search !== undefined" title="在下载器内搜索" @click="searchInSearchPane">
+      <IconButton v-if="search !== undefined" title="在下載器內搜尋" @click="searchInSearchPane">
         <PhMagnifyingGlass :size="24" />
       </IconButton>
       <IconButton
         v-if="downloadEpisode !== undefined"
         ref="downloadButtonRef"
-        title="一键下载"
+        title="一鍵下載"
         class="ml-auto"
         @click="handleDownloadClick">
         <PhDownloadSimple :size="24" />

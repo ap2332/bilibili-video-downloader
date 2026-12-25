@@ -50,15 +50,15 @@ onMounted(async () => {
 
         let stateIndicator = ''
         if (state === 'Pending') {
-          stateIndicator = '排队中'
+          stateIndicator = '排隊中'
         } else if (state === 'Downloading') {
-          stateIndicator = '下载中'
+          stateIndicator = '下載中'
         } else if (state === 'Paused') {
-          stateIndicator = '已暂停'
+          stateIndicator = '已暫停'
         } else if (state === 'Completed') {
-          stateIndicator = '下载完成'
+          stateIndicator = '下載完成'
         } else if (state === 'Failed') {
-          stateIndicator = '下载失败'
+          stateIndicator = '下載失敗'
         }
 
         progressData.state = state
@@ -69,7 +69,7 @@ onMounted(async () => {
       store.updateProgresses((progresses) => {
         const progressData = progresses.get(task_id)
         if (progressData !== undefined) {
-          progressData.taskIndicator = `将在${remaining_sec}秒后继续下载`
+          progressData.taskIndicator = `將在${remaining_sec}秒後繼續下載`
         }
       })
     } else if (event === 'TaskDelete') {
@@ -82,7 +82,7 @@ onMounted(async () => {
       store.updateProgresses((progresses) => {
         const progressData = progresses.get(task_id)
         if (progressData !== undefined) {
-          progressData.taskIndicator = '正在准备下载'
+          progressData.taskIndicator = '正在準備下載'
         }
       })
     } else if (event === 'ProgressUpdate') {
@@ -110,27 +110,27 @@ onMounted(async () => {
           const chunkCount = progressData.video_task.chunks.length
           const completedChunks = progressData.video_task.chunks.filter((chunk) => chunk.completed).length
           progressData.percentage = (completedChunks / chunkCount) * 100
-          progressData.taskIndicator = `视频分片 ${completedChunks}/${chunkCount}`
+          progressData.taskIndicator = `影片分片 ${completedChunks}/${chunkCount}`
         } else if (audioTask.selected && !audioTask.completed && audioTask.content_length > 0) {
           const chunkCount = progressData.audio_task.chunks.length
           const completedChunks = progressData.audio_task.chunks.filter((chunk) => chunk.completed).length
           progressData.percentage = (completedChunks / chunkCount) * 100
-          progressData.taskIndicator = `音频分片 ${completedChunks}/${chunkCount}`
+          progressData.taskIndicator = `音訊分片 ${completedChunks}/${chunkCount}`
         } else if (!videoProcessTask.completed) {
           const embedSelected = videoProcessTask.embed_chapter_selected || videoProcessTask.embed_skip_selected
           if (videoProcessTask.merge_selected && embedSelected) {
             progressData.percentage = 100
-            progressData.taskIndicator = '自动合并+嵌入章节元数据'
+            progressData.taskIndicator = '自動合併+嵌入章節後設資料'
           } else if (videoProcessTask.merge_selected) {
             progressData.percentage = 100
-            progressData.taskIndicator = '自动合并'
+            progressData.taskIndicator = '自動合併'
           } else if (embedSelected) {
             progressData.percentage = 100
-            progressData.taskIndicator = '嵌入章节元数据'
+            progressData.taskIndicator = '嵌入章節後設資料'
           }
         } else if (danmakuSelected && !danmakuTask.completed) {
           progressData.percentage = 100
-          progressData.taskIndicator = '弹幕'
+          progressData.taskIndicator = '彈幕'
         } else if (subtitleTask.selected && !subtitleTask.completed) {
           progressData.percentage = 100
           progressData.taskIndicator = '字幕'
@@ -159,7 +159,7 @@ onMounted(async () => {
   <div class="h-full flex flex-col overflow-auto" v-if="store.config !== undefined">
     <div class="flex items-center m-2 mb-0">
       <DownloadDirInput />
-      <span class="ml-2 whitespace-nowrap">下载速度：{{ store.downloadSpeed }}</span>
+      <span class="ml-2 whitespace-nowrap">下載速度：{{ store.downloadSpeed }}</span>
     </div>
     <n-tabs
       class="h-full overflow-auto"
@@ -172,7 +172,7 @@ onMounted(async () => {
         <template #tab>
           <n-badge :value="store.uncompletedProgressesCount" :offset="[5, -3]" class="tab-badge-wrapper">
             <PhCloudArrowDown :weight="currentTabName === 'uncompleted' ? 'fill' : 'regular'" size="20" />
-            <span class="ml-1">下载中</span>
+            <span class="ml-1">下載中</span>
           </n-badge>
         </template>
         <UncompletedProgresses ref="uncompletedProgressesRef" />

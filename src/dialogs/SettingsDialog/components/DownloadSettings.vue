@@ -11,52 +11,52 @@ const store = useStore()
 <template>
   <div v-if="store.config !== undefined" class="flex flex-col gap-row-1">
     <div class="flex gap-2">
-      <span class="w-15 font-bold">主要内容</span>
-      <n-checkbox class="w-22" v-model:checked="store.config.download_video">下载视频</n-checkbox>
-      <n-checkbox class="w-22" v-model:checked="store.config.download_audio">下载音频</n-checkbox>
+      <span class="w-15 font-bold">主要內容</span>
+      <n-checkbox class="w-22" v-model:checked="store.config.download_video">下載影片</n-checkbox>
+      <n-checkbox class="w-22" v-model:checked="store.config.download_audio">下載音訊</n-checkbox>
     </div>
 
     <div class="flex gap-2">
-      <span class="w-15 font-bold">视频处理</span>
+      <span class="w-15 font-bold">影片處理</span>
       <n-tooltip placement="top" trigger="hover">
-        <div>自动合并音频和视频</div>
+        <div>自動合併音訊和影片</div>
         <template #trigger>
-          <n-checkbox class="w-22" v-model:checked="store.config.auto_merge">自动合并</n-checkbox>
+          <n-checkbox class="w-22" v-model:checked="store.config.auto_merge">自動合併</n-checkbox>
         </template>
       </n-tooltip>
       <n-tooltip placement="top" trigger="hover">
-        <div>如果视频有章节分段，则将章节信息嵌入mp4文件的元数据中</div>
-        <div>使视频在各类播放器中支持章节导航(例如进度条分段)</div>
+        <div>如果影片有章節分段，則將章節資訊嵌入mp4檔案的後設資料中</div>
+        <div>使影片在各類播放器中支援章節導航(例如進度條分段)</div>
         <template #trigger>
-          <n-checkbox class="w-22" v-model:checked="store.config.embed_chapter">标记章节</n-checkbox>
+          <n-checkbox class="w-22" v-model:checked="store.config.embed_chapter">標記章節</n-checkbox>
         </template>
       </n-tooltip>
       <n-tooltip placement="top" trigger="hover">
-        <div>将视频的广告部分以章节的形式嵌入mp4文件的元数据中</div>
-        <div>可以实现自动跳过广告(如果播放器支持的话)</div>
+        <div>將影片的廣告部分以章節的形式嵌入mp4檔案的後設資料中</div>
+        <div>可以實現自動跳過廣告(如果播放器支援的話)</div>
         <template #trigger>
-          <n-checkbox class="w-22" v-model:checked="store.config.embed_skip">标记广告</n-checkbox>
+          <n-checkbox class="w-22" v-model:checked="store.config.embed_skip">標記廣告</n-checkbox>
         </template>
       </n-tooltip>
     </div>
 
     <div class="flex gap-2">
-      <span class="w-15 font-bold">下载弹幕</span>
-      <n-checkbox class="w-22" v-model:checked="store.config.download_xml_danmaku">xml弹幕</n-checkbox>
-      <n-checkbox class="w-22" v-model:checked="store.config.download_ass_danmaku">ass弹幕</n-checkbox>
-      <n-checkbox class="w-22" v-model:checked="store.config.download_json_danmaku">json弹幕</n-checkbox>
+      <span class="w-15 font-bold">下載彈幕</span>
+      <n-checkbox class="w-22" v-model:checked="store.config.download_xml_danmaku">xml彈幕</n-checkbox>
+      <n-checkbox class="w-22" v-model:checked="store.config.download_ass_danmaku">ass彈幕</n-checkbox>
+      <n-checkbox class="w-22" v-model:checked="store.config.download_json_danmaku">json彈幕</n-checkbox>
     </div>
 
     <div class="flex gap-2">
-      <span class="w-15 font-bold">其他内容</span>
-      <n-checkbox class="w-22" v-model:checked="store.config.download_subtitle">下载字幕</n-checkbox>
-      <n-checkbox class="w-22" v-model:checked="store.config.download_cover">下载封面</n-checkbox>
+      <span class="w-15 font-bold">其他內容</span>
+      <n-checkbox class="w-22" v-model:checked="store.config.download_subtitle">下載字幕</n-checkbox>
+      <n-checkbox class="w-22" v-model:checked="store.config.download_cover">下載封面</n-checkbox>
     </div>
 
     <div class="flex gap-2">
-      <span class="w-15 font-bold">元数据</span>
+      <span class="w-15 font-bold">後設資料</span>
       <n-tooltip placement="top" trigger="hover">
-        <div>还会顺便下载poster和fanart(如果有的话)</div>
+        <div>還會順便下載poster和fanart(如果有的話)</div>
         <template #trigger>
           <n-checkbox class="w-22" v-model:checked="store.config.download_nfo">nfo刮削</n-checkbox>
         </template>
@@ -66,7 +66,7 @@ const store = useStore()
 
     <div class="flex flex-justify-between">
       <div>
-        <span class="whitespace-nowrap font-bold">画质优先级</span>
+        <span class="whitespace-nowrap font-bold">畫質優先順序</span>
         <div class="overflow-auto overflow-x-hidden h-36">
           <VueDraggable
             :force-fallback="true"
@@ -87,7 +87,7 @@ const store = useStore()
       </div>
 
       <div>
-        <span class="whitespace-nowrap font-bold">音质优先级</span>
+        <span class="whitespace-nowrap font-bold">音質優先順序</span>
         <VueDraggable
           :force-fallback="true"
           :fallback-on-body="true"
@@ -106,7 +106,7 @@ const store = useStore()
       </div>
 
       <div>
-        <span class="whitespace-nowrap font-bold">编码优先级</span>
+        <span class="whitespace-nowrap font-bold">編碼優先順序</span>
         <VueDraggable
           :force-fallback="true"
           :fallback-on-body="true"
@@ -126,17 +126,17 @@ const store = useStore()
     </div>
 
     <div class="flex flex-col">
-      <span class="font-bold">文件已存在时</span>
+      <span class="font-bold">檔案已存在時</span>
       <n-radio-group v-model:value="store.config.file_exist_action" size="small">
-        <n-radio-button value="Overwrite">覆盖旧文件</n-radio-button>
-        <n-radio-button value="Skip">跳过下载</n-radio-button>
+        <n-radio-button value="Overwrite">覆蓋舊檔案</n-radio-button>
+        <n-radio-button value="Skip">跳過下載</n-radio-button>
       </n-radio-group>
     </div>
 
     <div class="flex flex-col">
       <span class="font-bold">其他</span>
       <n-checkbox class="w-fit" v-model:checked="store.config.auto_start_download_task">
-        创建下载任务后自动开始
+        建立下載任務後自動開始
       </n-checkbox>
     </div>
   </div>

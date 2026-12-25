@@ -14,7 +14,7 @@ const bangumiFollowInfo = defineModel<BangumiFollowInfo>('bangumiFollowInfo', { 
 const selectedType = ref<number>(1)
 const selectTypeOptions: SelectOption[] = [
   { label: '追番', value: 1 },
-  { label: '追剧', value: 2 },
+  { label: '追劇', value: 2 },
 ]
 
 const selectedFollowStatus = ref<number>(0)
@@ -22,7 +22,7 @@ const selectFollowStatusOptions: SelectOption[] = [
   { label: '全部', value: 0 },
   { label: '想看', value: 1 },
   { label: '在看', value: 2 },
-  { label: '看过', value: 3 },
+  { label: '看過', value: 3 },
 ]
 
 const currentPage = ref<number>(1)
@@ -126,14 +126,14 @@ async function getBangumiFollowInfo(page: number) {
 }
 
 async function downloadSeason(seasonId: number) {
-  // 获取番剧信息，用于创建下载任务
+  // 獲取番劇資訊，用於建立下載任務
   const result = await commands.getBangumiInfo({ SeasonId: seasonId })
   if (result.status === 'error') {
     console.error(result.error)
     return
   }
   const info = result.data
-  // 创建下载任务
+  // 建立下載任務
   await commands.createDownloadTasks({
     Bangumi: { info, ep_ids: info.episodes.map((ep) => ep.ep_id) },
   })
@@ -141,9 +141,9 @@ async function downloadSeason(seasonId: number) {
 
 async function downloadCheckedEpisodes() {
   for (const seasonId of checkedIds.value) {
-    // 创建下载任务
+    // 建立下載任務
     await downloadSeason(seasonId)
-    // 播放下载动画
+    // 播放下載動畫
     const card = bangumiFollowCardRefsMap.value.get(seasonId)
     if (card !== undefined) {
       card.playDownloadAnimation()
@@ -173,7 +173,7 @@ function useBangumiFollowCard(
     <div
       class="bangumi-follow-panel-selection-container flex flex-col flex-1 px-2 overflow-auto"
       @contextmenu="showDropdown">
-      <div class="animate-pulse text-violet">左键拖动进行框选，右键打开菜单</div>
+      <div class="animate-pulse text-violet">左鍵拖動進行框選，右鍵開啟選單</div>
       <div class="flex flex-wrap gap-2">
         <BangumiFollowCard
           v-for="ep in bangumiFollowInfo.list"
@@ -205,7 +205,7 @@ function useBangumiFollowCard(
         :options="selectFollowStatusOptions"
         size="small"
         @update:value="getBangumiFollowInfo(1)" />
-      <n-button class="ml-auto" size="small" type="primary" @click="downloadCheckedEpisodes">下载勾选剧集</n-button>
+      <n-button class="ml-auto" size="small" type="primary" @click="downloadCheckedEpisodes">下載勾選劇集</n-button>
     </div>
 
     <n-dropdown

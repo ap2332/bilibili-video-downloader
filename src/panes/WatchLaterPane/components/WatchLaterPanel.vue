@@ -89,21 +89,21 @@ const { downloadEpisode, checkboxChecked, handleCheckboxClick, handleContextMenu
 )
 
 async function downloadNormalEpisode(aid: number) {
-  // 获取普通视频信息，用于创建下载任务
+  // 獲取普通影片資訊，用於建立下載任務
   const getNormalInfoResult = await commands.getNormalInfo({ Aid: aid })
   if (getNormalInfoResult.status === 'error') {
     console.error(getNormalInfoResult.error)
     return
   }
-  // 创建下载任务
+  // 建立下載任務
   await commands.createDownloadTasks({ Normal: { info: getNormalInfoResult.data, aid_cid_pairs: [[aid, null]] } })
 }
 
 async function downloadCheckedEpisodes() {
   for (const aid of checkedIds.value) {
-    // 创建下载任务
+    // 建立下載任務
     await downloadNormalEpisode(aid)
-    // 播放下载动画
+    // 播放下載動畫
     const card = watchLaterCardRefsMap.value.get(aid)
     if (card !== undefined) {
       card.playDownloadAnimation()
@@ -143,7 +143,7 @@ function useWatchLaterCard(
     <div
       class="watch-later-panel-selection-container flex flex-col flex-1 px-2 overflow-auto"
       @contextmenu="showDropdown">
-      <div class="animate-pulse text-violet">左键拖动进行框选，右键打开菜单</div>
+      <div class="animate-pulse text-violet">左鍵拖動進行框選，右鍵開啟選單</div>
       <div class="flex flex-wrap gap-2">
         <template v-for="media in watchLaterInfo.list" :key="media.aid">
           <WatchLaterCard
@@ -171,7 +171,7 @@ function useWatchLaterCard(
 
     <div class="flex gap-2 m-2 box-border">
       <n-pagination :page-count="pageCount" :page="currentPage" @update:page="getWatchLaterInfo($event)" />
-      <n-button class="ml-auto" size="small" type="primary" @click="downloadCheckedEpisodes">下载勾选视频</n-button>
+      <n-button class="ml-auto" size="small" type="primary" @click="downloadCheckedEpisodes">下載勾選影片</n-button>
     </div>
 
     <n-dropdown

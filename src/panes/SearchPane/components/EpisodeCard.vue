@@ -95,7 +95,7 @@ const episodeInfo = computed<EpisodeInfo>(() => {
           : `https://www.bilibili.com/video/${extractBvid(episode.link)}/`,
       cover: episode.cover,
       title: episode.show_title ?? episode.title,
-      upName: searchResult.info.up_info?.uname ?? '无',
+      upName: searchResult.info.up_info?.uname ?? '無',
       upUid: searchResult.info.up_info?.mid ?? 0,
       pubTime: episode.pub_time,
     }
@@ -127,7 +127,7 @@ const episodeInfo = computed<EpisodeInfo>(() => {
       pubTime: episode.created,
     }
   }
-  throw new Error(`错误的 episodeType: ${props.episodeType}`)
+  throw new Error(`錯誤的 episodeType: ${props.episodeType}`)
 })
 
 const partsButtonShowing = computed<boolean>(() => {
@@ -180,7 +180,7 @@ function playDownloadAnimation() {
 
   if (from instanceof Element && to !== undefined && to !== null) {
     if (isElementInViewport(rootDivRef.value)) {
-      // 只有卡片在视口内才播放动画
+      // 只有卡片在視口內才播放動畫
       playTaskToQueueAnimation(from, to)
     }
   }
@@ -218,31 +218,31 @@ defineExpose({ playDownloadAnimation, episodeInfo })
         draggable="false">
         <div class="truncate text-ellipsis" :title="episodeInfo.upName">{{ episodeInfo.upName }}</div>
       </a>
-      <span v-if="episodeInfo.favTime !== undefined" class="ml-auto flex-shrink-0" title="收藏时间">
+      <span v-if="episodeInfo.favTime !== undefined" class="ml-auto flex-shrink-0" title="收藏時間">
         <n-time unix type="date" :time="episodeInfo.favTime" />
       </span>
-      <span v-else-if="episodeInfo.pubTime !== 0" class="ml-auto flex-shrink-0" title="发布时间">
+      <span v-else-if="episodeInfo.pubTime !== 0" class="ml-auto flex-shrink-0" title="釋出時間">
         <n-time unix type="date" :time="episodeInfo.pubTime" />
       </span>
     </div>
 
     <div class="flex gap-1 items-center">
-      <IconButton v-if="episodeInfo.href !== undefined" title="在浏览器中打开" :href="episodeInfo.href">
+      <IconButton v-if="episodeInfo.href !== undefined" title="在瀏覽器中開啟" :href="episodeInfo.href">
         <PhGoogleChromeLogo :size="24" />
       </IconButton>
-      <IconButton v-if="partsButtonShowing" title="查看分P" @click="handlePartsButtonClick">
+      <IconButton v-if="partsButtonShowing" title="檢視分P" @click="handlePartsButtonClick">
         <PhQueue :size="24" />
       </IconButton>
       <IconButton
         v-if="search !== undefined && episodeInfo.bvid !== undefined"
-        title="在下载器内搜索"
+        title="在下載器內搜尋"
         @click="search(episodeInfo.bvid, 'Normal')">
         <PhMagnifyingGlass :size="24" />
       </IconButton>
       <IconButton
         v-if="downloadEpisode !== undefined"
         ref="downloadButtonRef"
-        title="一键下载"
+        title="一鍵下載"
         class="ml-auto"
         @click="handleDownloadClick">
         <PhDownloadSimple :size="24" />

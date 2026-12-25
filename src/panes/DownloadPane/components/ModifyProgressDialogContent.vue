@@ -28,7 +28,7 @@ const availableMediaFormats = ref<AvailableMediaFormats>()
 
 const videoFormatOptions = computed<VideoFormatOption[]>(() => {
   const priorityOption: VideoFormatOption = {
-    label: '根据优先级自动选择',
+    label: '根據優先順序自動選擇',
     value: toVideoFormatSelectValue('Unknown', 'Unknown'),
     videoQuality: 'Unknown',
     codecType: 'Unknown',
@@ -56,7 +56,7 @@ const videoFormatOptions = computed<VideoFormatOption[]>(() => {
 
 const audioFormatOptions = computed<AudioFormatOption[]>(() => {
   const priorityOption: AudioFormatOption = {
-    label: '根据优先级自动选择',
+    label: '根據優先順序自動選擇',
     value: 'Unknown',
   }
 
@@ -140,58 +140,58 @@ function toVideoFormatSelectValue(videoQuality: VideoQuality, codecType: CodecTy
 <template>
   <div class="flex flex-col gap-row-1">
     <div class="flex gap-2">
-      <span class="w-15 font-bold">主要内容</span>
-      <n-checkbox class="w-22" v-model:checked="progressData.video_task.selected">下载视频</n-checkbox>
-      <n-checkbox class="w-22" v-model:checked="progressData.audio_task.selected">下载音频</n-checkbox>
+      <span class="w-15 font-bold">主要內容</span>
+      <n-checkbox class="w-22" v-model:checked="progressData.video_task.selected">下載影片</n-checkbox>
+      <n-checkbox class="w-22" v-model:checked="progressData.audio_task.selected">下載音訊</n-checkbox>
     </div>
 
     <div class="flex gap-2">
-      <span class="w-15 font-bold">视频处理</span>
+      <span class="w-15 font-bold">影片處理</span>
       <n-tooltip placement="top" trigger="hover">
-        <div>自动合并音频和视频</div>
+        <div>自動合併音訊和影片</div>
         <template #trigger>
           <n-checkbox class="w-22" v-model:checked="progressData.video_process_task.merge_selected">
-            自动合并
+            自動合併
           </n-checkbox>
         </template>
       </n-tooltip>
       <n-tooltip placement="top" trigger="hover">
-        <div>如果视频有章节分段，则将章节信息嵌入mp4文件的元数据中</div>
-        <div>使视频在各类播放器中支持章节导航(例如进度条分段)</div>
+        <div>如果影片有章節分段，則將章節資訊嵌入mp4檔案的後設資料中</div>
+        <div>使影片在各類播放器中支援章節導航(例如進度條分段)</div>
         <template #trigger>
           <n-checkbox class="w-22" v-model:checked="progressData.video_process_task.embed_chapter_selected">
-            标记章节
+            標記章節
           </n-checkbox>
         </template>
       </n-tooltip>
       <n-tooltip placement="top" trigger="hover">
-        <div>将视频的广告部分以章节的形式嵌入mp4文件的元数据中</div>
-        <div>可以实现自动跳过广告(如果播放器支持的话)</div>
+        <div>將影片的廣告部分以章節的形式嵌入mp4檔案的後設資料中</div>
+        <div>可以實現自動跳過廣告(如果播放器支援的話)</div>
         <template #trigger>
           <n-checkbox class="w-22" v-model:checked="progressData.video_process_task.embed_skip_selected">
-            标记广告
+            標記廣告
           </n-checkbox>
         </template>
       </n-tooltip>
     </div>
 
     <div class="flex gap-2">
-      <span class="w-15 font-bold">下载弹幕</span>
-      <n-checkbox class="w-22" v-model:checked="progressData.danmaku_task.xml_selected">xml弹幕</n-checkbox>
-      <n-checkbox class="w-22" v-model:checked="progressData.danmaku_task.ass_selected">ass弹幕</n-checkbox>
-      <n-checkbox class="w-22" v-model:checked="progressData.danmaku_task.json_selected">json弹幕</n-checkbox>
+      <span class="w-15 font-bold">下載彈幕</span>
+      <n-checkbox class="w-22" v-model:checked="progressData.danmaku_task.xml_selected">xml彈幕</n-checkbox>
+      <n-checkbox class="w-22" v-model:checked="progressData.danmaku_task.ass_selected">ass彈幕</n-checkbox>
+      <n-checkbox class="w-22" v-model:checked="progressData.danmaku_task.json_selected">json彈幕</n-checkbox>
     </div>
 
     <div class="flex gap-2">
-      <span class="w-15 font-bold">其他内容</span>
-      <n-checkbox class="w-22" v-model:checked="progressData.subtitle_task.selected">下载字幕</n-checkbox>
-      <n-checkbox class="w-22" v-model:checked="progressData.cover_task.selected">下载封面</n-checkbox>
+      <span class="w-15 font-bold">其他內容</span>
+      <n-checkbox class="w-22" v-model:checked="progressData.subtitle_task.selected">下載字幕</n-checkbox>
+      <n-checkbox class="w-22" v-model:checked="progressData.cover_task.selected">下載封面</n-checkbox>
     </div>
 
     <div class="flex gap-2">
-      <span class="w-15 font-bold">元数据</span>
+      <span class="w-15 font-bold">後設資料</span>
       <n-tooltip placement="top" trigger="hover">
-        <div>还会顺便下载poster和fanart(如果有的话)</div>
+        <div>還會順便下載poster和fanart(如果有的話)</div>
         <template #trigger>
           <n-checkbox class="w-22" v-model:checked="progressData.nfo_task.selected">nfo刮削</n-checkbox>
         </template>
@@ -201,7 +201,7 @@ function toVideoFormatSelectValue(videoQuality: VideoQuality, codecType: CodecTy
 
     <div class="flex gap-2 justify-between">
       <div class="flex flex-col w-full">
-        <span class="font-bold">画质</span>
+        <span class="font-bold">畫質</span>
         <n-select
           :consistent-menu-width="false"
           size="small"
@@ -221,7 +221,7 @@ function toVideoFormatSelectValue(videoQuality: VideoQuality, codecType: CodecTy
       </div>
 
       <div class="flex flex-col w-full">
-        <span class="font-bold">音质</span>
+        <span class="font-bold">音質</span>
         <n-select
           :consistent-menu-width="false"
           size="small"
@@ -231,6 +231,6 @@ function toVideoFormatSelectValue(videoQuality: VideoQuality, codecType: CodecTy
       </div>
     </div>
 
-    <n-button class="mt-2" type="primary" @click="restartDownloadTask">修改完毕，按照这个配置重新开始下载吧</n-button>
+    <n-button class="mt-2" type="primary" @click="restartDownloadTask">修改完畢，按照這個配置重新開始下載吧</n-button>
   </div>
 </template>

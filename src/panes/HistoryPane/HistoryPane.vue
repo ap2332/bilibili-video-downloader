@@ -40,5 +40,5 @@ watch(
   <div v-if="historyInfo !== undefined" class="h-full">
     <HistoryPanel v-model:history-info="historyInfo" />
   </div>
-  <n-empty v-else class="mt-2" description="请先登录" />
+  <n-empty v-else class="mt-2" description="請先登入" />
 </template>

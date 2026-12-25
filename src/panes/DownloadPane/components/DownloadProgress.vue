@@ -139,7 +139,7 @@ function handleSearchClick() {
 
 function handleModifyClick() {
   const dialogReactive = dialog.create({
-    title: '修改下载内容',
+    title: '修改下載內容',
     showIcon: false,
     draggable: true,
     content: () => <ModifyProgressDialogContent p={props.p} destroyDialog={() => dialogReactive.destroy()} />,
@@ -162,8 +162,8 @@ function handleModifyClick() {
           alt=""
           draggable="false" />
         <div class="absolute top-3 left-3 z-1 flex gap-2">
-          <div v-if="p.is_drm" class="bg-red-5 text-white px-1 rounded" title="该资源受版权保护(DRM)">🔒DRM</div>
-          <div v-if="p.is_preview" class="bg-[#ff6699] text-white px-1 rounded" title="该资源为试看部分">试看</div>
+          <div v-if="p.is_drm" class="bg-red-5 text-white px-1 rounded" title="該資源受版權保護(DRM)">🔒DRM</div>
+          <div v-if="p.is_preview" class="bg-[#ff6699] text-white px-1 rounded" title="該資源為試看部分">試看</div>
         </div>
       </div>
 
@@ -178,61 +178,61 @@ function handleModifyClick() {
           P{{ p.part_order }} {{ p.part_title }}
         </ColorfulTag>
 
-        <div class="mt-auto flex gap-1 flex-wrap pt-2" title="任务内容">
+        <div class="mt-auto flex gap-1 flex-wrap pt-2" title="任務內容">
           <ColorfulTag v-if="p.video_task.selected" color="blue">
             <span :class="{ 'text-gray': p.video_task.skipped }">
               <span>
-                <span>视频(</span>
+                <span>影片(</span>
                 <span>{{ getVideoQualityName(p.video_task.video_quality) }}</span>
                 <span>&nbsp;-&nbsp;</span>
                 <span>{{ getCodecTypeName(p.video_task.codec_type) }})</span>
               </span>
-              <span v-if="p.video_task.skipped">(跳过)</span>
+              <span v-if="p.video_task.skipped">(跳過)</span>
             </span>
           </ColorfulTag>
 
           <ColorfulTag v-if="p.audio_task.selected" color="blue">
             <span :class="{ 'text-gray': p.audio_task.skipped }">
-              <span>音频({{ getAudioQualityName(p.audio_task.audio_quality) }})</span>
-              <span v-if="p.audio_task.skipped">(跳过)</span>
+              <span>音訊({{ getAudioQualityName(p.audio_task.audio_quality) }})</span>
+              <span v-if="p.audio_task.skipped">(跳過)</span>
             </span>
           </ColorfulTag>
 
           <ColorfulTag v-if="p.video_process_task.merge_selected" color="purple">
             <span :class="{ 'text-gray': p.video_process_task.skipped }">
-              <span>自动合并</span>
-              <span v-if="p.video_process_task.skipped">(跳过)</span>
+              <span>自動合併</span>
+              <span v-if="p.video_process_task.skipped">(跳過)</span>
             </span>
           </ColorfulTag>
           <ColorfulTag v-if="p.video_process_task.embed_chapter_selected" color="purple">
             <span :class="{ 'text-gray': p.video_process_task.skipped }">
-              <span>标记章节</span>
-              <span v-if="p.video_process_task.skipped">(跳过)</span>
+              <span>標記章節</span>
+              <span v-if="p.video_process_task.skipped">(跳過)</span>
             </span>
           </ColorfulTag>
           <ColorfulTag v-if="p.video_process_task.embed_skip_selected" color="purple">
             <span :class="{ 'text-gray': p.video_process_task.skipped }">
-              <span>标记广告</span>
-              <span v-if="p.video_process_task.skipped">(跳过)</span>
+              <span>標記廣告</span>
+              <span v-if="p.video_process_task.skipped">(跳過)</span>
             </span>
           </ColorfulTag>
 
           <ColorfulTag v-if="p.danmaku_task.xml_selected" color="green">
             <span :class="{ 'text-gray': p.danmaku_task.skipped }">
-              <span>xml弹幕</span>
-              <span v-if="p.danmaku_task.skipped">(跳过)</span>
+              <span>xml彈幕</span>
+              <span v-if="p.danmaku_task.skipped">(跳過)</span>
             </span>
           </ColorfulTag>
           <ColorfulTag v-if="p.danmaku_task.ass_selected" color="green">
             <span :class="{ 'text-gray': p.danmaku_task.skipped }">
-              <span>ass弹幕</span>
-              <span v-if="p.danmaku_task.skipped">(跳过)</span>
+              <span>ass彈幕</span>
+              <span v-if="p.danmaku_task.skipped">(跳過)</span>
             </span>
           </ColorfulTag>
           <ColorfulTag v-if="p.danmaku_task.json_selected" color="green">
             <span :class="{ 'text-gray': p.danmaku_task.skipped }">
-              <span>json弹幕</span>
-              <span v-if="p.danmaku_task.skipped">(跳过)</span>
+              <span>json彈幕</span>
+              <span v-if="p.danmaku_task.skipped">(跳過)</span>
             </span>
           </ColorfulTag>
 
@@ -242,7 +242,7 @@ function handleModifyClick() {
           <ColorfulTag v-if="p.nfo_task.selected" color="rose">
             <span :class="{ 'text-gray': p.nfo_task.skipped }">
               <span>nfo刮削</span>
-              <span v-if="p.nfo_task.skipped">(跳过)</span>
+              <span v-if="p.nfo_task.skipped">(跳過)</span>
             </span>
           </ColorfulTag>
           <ColorfulTag v-if="p.json_task.selected" color="rose">json刮削</ColorfulTag>
@@ -273,30 +273,30 @@ function handleModifyClick() {
           {{ p.taskIndicator }}
         </n-progress>
       </div>
-      <div v-else-if="p.completed_ts !== null" title="完成时间" class="flex items-center">
+      <div v-else-if="p.completed_ts !== null" title="完成時間" class="flex items-center">
         <n-time class="font-bold" unix :time="p.completed_ts" />
       </div>
 
       <div class="ml-auto flex gap-2 items-center">
         <IconButton
           v-if="p.state === 'Completed' && p.video_task.selected"
-          title="打开mp4目录"
+          title="開啟mp4目錄"
           @click="showMp4InFileManager(p.episode_dir, p.filename)">
           <PhFileVideo :size="24" />
         </IconButton>
         <IconButton
           v-if="p.state === 'Completed'"
-          title="打开下载目录"
+          title="開啟下載目錄"
           @click="showEpisodeDirInFileManager(p.episode_dir)">
           <PhFolderOpen :size="24" />
         </IconButton>
-        <IconButton title="在下载器内搜索" @click="handleSearchClick">
+        <IconButton title="在下載器內搜尋" @click="handleSearchClick">
           <PhMagnifyingGlass :size="24" />
         </IconButton>
-        <IconButton title="在浏览器中打开" :href="href">
+        <IconButton title="在瀏覽器中開啟" :href="href">
           <PhGoogleChromeLogo :size="24" />
         </IconButton>
-        <IconButton title="修改下载内容" @click="handleModifyClick">
+        <IconButton title="修改下載內容" @click="handleModifyClick">
           <PhWrench :size="24" />
         </IconButton>
       </div>

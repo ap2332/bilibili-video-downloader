@@ -14,7 +14,7 @@ const showing = defineModel<boolean>('showing', { required: true })
 
 const currentTabName = ref<'cookie' | 'qrcode'>('cookie')
 
-// 只要showing有任何变动，currentTabName就改为cookie
+// 只要showing有任何變動，currentTabName就改為cookie
 watch(showing, () => {
   currentTabName.value = 'cookie'
 })
@@ -26,12 +26,12 @@ watch(
       return
     }
     if (oldValue !== undefined && oldValue !== '' && value === '') {
-      // 如果旧的 sessdata 不为空，新的 sessdata 为空，相当于退出登录
+      // 如果舊的 sessdata 不為空，新的 sessdata 為空，相當於退出登入
       store.userInfo = undefined
-      message.success('已退出登录')
+      message.success('已退出登入')
       return
     } else if (value === undefined || value === '') {
-      // 如果 sessdata 为空，说明用户没有登录
+      // 如果 sessdata 為空，說明使用者沒有登入
       return
     }
     const result = await commands.getUserInfo(value)
@@ -41,7 +41,7 @@ watch(
       return
     }
     store.userInfo = result.data
-    message.success('获取用户信息成功')
+    message.success('獲取使用者資訊成功')
     showing.value = false
   },
 )
@@ -50,7 +50,7 @@ watch([showing, currentTabName], async () => {
   if (currentTabName.value !== 'qrcode' || !showing.value) {
     return
   }
-  // 如果当前选项卡是二维码，并且dialog正在显示，则生成二维码
+  // 如果當前選項卡是二維碼，並且dialog正在顯示，則生成二維碼
   await generateQrcode()
 })
 
@@ -64,7 +64,7 @@ async function generateQrcode() {
     return
   }
   qrcodeData.value = result.data
-  // 每隔一秒获取一次二维码状态，直到showing为false
+  // 每隔一秒獲取一次二維碼狀態，直到showing為false
   const interval = setInterval(async () => {
     if (!showing.value) {
       clearInterval(interval)
@@ -95,22 +95,22 @@ function handleQrcodeStatus() {
   if (qrcodeStatus.value.code === 0) {
     store.config.sessdata = qrcodeStatus.value.sessdata
     showing.value = false
-    message.success('登录成功')
+    message.success('登入成功')
   }
 }
 </script>
 
 <template>
   <n-modal v-if="store.config !== undefined" v-model:show="showing">
-    <n-dialog :showIcon="false" @close="showing = false" title="登录方式">
+    <n-dialog :showIcon="false" @close="showing = false" title="登入方式">
       <div class="flex flex-col">
         <n-tabs class="h-full" v-model:value="currentTabName" type="line" size="small" animated>
           <n-tab-pane name="cookie" tab="Cookie">
             <FloatLabelInput v-model:value="store.config.sessdata" label="SESSDATA" clearable />
           </n-tab-pane>
-          <n-tab-pane name="qrcode" tab="二维码" display-directive="show:lazy">
+          <n-tab-pane name="qrcode" tab="二維碼" display-directive="show:lazy">
             <div class="flex flex-col">
-              二维码状态：{{ qrcodeStatus?.message }}
+              二維碼狀態：{{ qrcodeStatus?.message }}
               <n-qr-code
                 v-if="qrcodeData !== undefined"
                 class="mx-auto my-4"

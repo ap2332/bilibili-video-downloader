@@ -2,8 +2,8 @@
 import AppContent from './AppContent.vue'
 import {
   GlobalThemeOverrides,
-  zhCN,
-  dateZhCN,
+  zhTW,
+  dateZhTW,
   NConfigProvider,
   NDialogProvider,
   NModalProvider,
@@ -48,7 +48,7 @@ const themeOverrides: GlobalThemeOverrides = {
 </script>
 
 <template>
-  <n-config-provider :theme-overrides="themeOverrides" :locale="zhCN" :date-locale="dateZhCN">
+  <n-config-provider :theme-overrides="themeOverrides" :locale="zhTW" :date-locale="dateZhTW">
     <n-dialog-provider>
       <n-modal-provider>
         <n-notification-provider placement="bottom-right" :max="3">

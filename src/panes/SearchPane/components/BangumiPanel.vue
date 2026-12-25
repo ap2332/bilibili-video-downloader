@@ -52,7 +52,7 @@ const { dropdownX, dropdownY, dropdownShowing, dropdownOptions, showDropdown } =
 const { downloadEpisode, checkboxChecked, handleCheckboxClick, handleContextMenu } = useEpisodeCard(
   async (episodeInfo: EpisodeInfo) => {
     if (episodeInfo.epId !== undefined && episodeInfo.epId !== 0) {
-      // 创建番剧下载任务
+      // 建立番劇下載任務
       await downloadBangumiEpisode(episodeInfo.epId)
       return
     } else {
@@ -173,13 +173,13 @@ async function downloadBangumiEpisode(epId: number) {
 }
 
 async function downloadNormalEpisode(aid: number) {
-  // 获取普通视频信息，用于创建下载任务
+  // 獲取普通影片資訊，用於建立下載任務
   const getNormalInfoResult = await commands.getNormalInfo({ Aid: aid })
   if (getNormalInfoResult.status === 'error') {
     console.error(getNormalInfoResult.error)
     return
   }
-  // 创建下载任务
+  // 建立下載任務
   await commands.createDownloadTasks({ Normal: { info: getNormalInfoResult.data, aid_cid_pairs: [[aid, null]] } })
 }
 
@@ -197,7 +197,7 @@ function playCardDownloadAnimation(aid: number) {
     <div
       class="bangumi-panel-selection-container flex flex-col flex-1 px-2 pt-0 overflow-auto"
       @contextmenu="showDropdown">
-      <div class="animate-pulse text-violet">左键拖动进行框选，右键打开菜单，滚轮可以滚动底部的标签</div>
+      <div class="animate-pulse text-violet">左鍵拖動進行框選，右鍵開啟選單，滾輪可以滾動底部的標籤</div>
       <div class="flex flex-wrap gap-2">
         <EpisodeCard
           ref="episodeCardRefs"
@@ -220,9 +220,9 @@ function playCardDownloadAnimation(aid: number) {
 
       <template #suffix>
         <n-button class="ml-auto mb-2" size="small" @click="collectionCardShowing = !collectionCardShowing">
-          {{ collectionCardShowing ? '隐藏合集' : '显示合集' }}
+          {{ collectionCardShowing ? '隱藏合集' : '顯示合集' }}
         </n-button>
-        <n-button class="mx-2 mb-2" size="small" type="primary" @click="downloadCheckedEpisodes">下载勾选视频</n-button>
+        <n-button class="mx-2 mb-2" size="small" type="primary" @click="downloadCheckedEpisodes">下載勾選影片</n-button>
       </template>
     </n-tabs>
 

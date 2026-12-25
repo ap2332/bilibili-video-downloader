@@ -92,7 +92,7 @@ export function useEpisodeDropdown(onCheck: () => void, onUncheck: () => void, o
   const dropdownShowing = ref<boolean>(false)
   const dropdownOptions: DropdownOption[] = [
     {
-      label: '勾选',
+      label: '勾選',
       key: 'check',
       icon: () => (
         <NIcon size="20">
@@ -104,7 +104,7 @@ export function useEpisodeDropdown(onCheck: () => void, onUncheck: () => void, o
       },
     },
     {
-      label: '取消勾选',
+      label: '取消勾選',
       key: 'uncheck',
       icon: () => (
         <NIcon size="20">
@@ -116,7 +116,7 @@ export function useEpisodeDropdown(onCheck: () => void, onUncheck: () => void, o
       },
     },
     {
-      label: '全选',
+      label: '全選',
       key: 'select-all',
       icon: () => (
         <NIcon size="20">
@@ -200,19 +200,19 @@ export function playTaskToQueueAnimation(from: Element, to: Element) {
   render(taskToQueueAnimation, container)
 }
 
-// el是否至少有一部分在可视区域内
+// el是否至少有一部分在可視區域內
 export function isElementInViewport(el: Element): boolean {
   const rect = el.getBoundingClientRect()
   const viewportHeight = window.innerHeight || document.documentElement.clientHeight
   const viewportWidth = window.innerWidth || document.documentElement.clientWidth
 
-  // 检查垂直方向上是否有交集
+  // 檢查垂直方向上是否有交集
   const verticalInView = rect.bottom > 0 && rect.top < viewportHeight
 
-  // 检查水平方向上是否有交集
+  // 檢查水平方向上是否有交集
   const horizontalInView = rect.right > 0 && rect.left < viewportWidth
 
-  // 必须同时在垂直和水平方向上都有交集，才算部分可见
+  // 必須同時在垂直和水平方向上都有交集，才算部分可見
   return verticalInView && horizontalInView
 }
 
@@ -239,19 +239,19 @@ export function ensureHttps(url: string): string {
 
 const videoQualityNameMap: Record<VideoQuality, string> = {
   Unknown: '未知',
-  '240P': '240P 极速',
-  '360P': '360P 流畅',
-  '480P': '480P 标清',
-  '720P': '720P 准高清',
-  '720P60': '720P 60帧',
-  '1080P': '1080P 高清',
-  AiRepair: 'AI智能修复',
-  '1080P+': '1080P 高码率',
-  '1080P60': '1080P 60帧',
-  '4K': '4K 超高清',
+  '240P': '240P 極速',
+  '360P': '360P 流暢',
+  '480P': '480P 標清',
+  '720P': '720P 準高畫質',
+  '720P60': '720P 60幀',
+  '1080P': '1080P 高畫質',
+  AiRepair: 'AI智慧修復',
+  '1080P+': '1080P 高位元速率',
+  '1080P60': '1080P 60幀',
+  '4K': '4K 超高畫質',
   HDR: 'HDR 真彩色',
-  Dolby: '杜比视界',
-  '8K': '8K 超高清',
+  Dolby: '杜比視界',
+  '8K': '8K 超高畫質',
 }
 
 export function getVideoQualityName(quality: VideoQuality, customMap?: Partial<Record<VideoQuality, string>>): string {
@@ -263,8 +263,8 @@ const audioQualityNameMap: Record<AudioQuality, string> = {
   '64K': '64K',
   '132K': '132K',
   '192K': '192K',
-  Dolby: '杜比全景声',
-  HiRes: 'Hi-Res 无损',
+  Dolby: '杜比全景聲',
+  HiRes: 'Hi-Res 無損',
 }
 
 export function getAudioQualityName(quality: AudioQuality, customMap?: Partial<Record<AudioQuality, string>>): string {
@@ -273,7 +273,7 @@ export function getAudioQualityName(quality: AudioQuality, customMap?: Partial<R
 
 const codecTypeNameMap: Record<CodecType, string> = {
   Unknown: '未知',
-  Audio: '音频',
+  Audio: '音訊',
   AVC: 'AVC',
   HEVC: 'HEVC',
   AV1: 'AV1',

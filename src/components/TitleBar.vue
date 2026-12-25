@@ -41,7 +41,7 @@ function handleAlwaysOnTopButton() {
     class="flex items-center bg-[#F2F2F2] border-b-solid border-b-1 border-b-[#DADADA] h-9 flex-shrink-0 select-none">
     <div v-if="currentPlatform === 'macos' && !windowFullscreen" class="ml-16" />
     <img data-tauri-drag-region :src="icon" alt="icon" class="ml-2 mr-2 w-6 h-6" draggable="false" />
-    <span data-tauri-drag-region class="text-base select-none">哔哩哔哩视频下载器</span>
+    <span data-tauri-drag-region class="text-base select-none">嗶哩嗶哩影片下載器</span>
 
     <div class="flex whitespace-nowrap ml-auto mr-4" @click="loginDialogShowing = true">
       <div v-if="store.userInfo !== undefined" class="flex items-center whitespace-nowrap cursor-pointer">
@@ -58,12 +58,12 @@ function handleAlwaysOnTopButton() {
           src="https://i0.hdslb.com/bfs/face/member/noface.jpg@128w_128h"
           alt=""
           draggable="false" />
-        <div class="line-clamp-1">未登录</div>
+        <div class="line-clamp-1">未登入</div>
       </div>
     </div>
 
     <div
-      title="窗口置顶"
+      title="視窗置頂"
       class="mr-2 cursor-pointer p-1.5 rounded-lg flex items-center justify-between hover:bg-gray-3/70"
       :class="windowAlwaysOnTop ? 'text-sky-5' : 'text-black'"
       @click="handleAlwaysOnTopButton">

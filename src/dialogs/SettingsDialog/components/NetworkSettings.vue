@@ -21,11 +21,11 @@ const proxyHost = ref<string>(store.config?.proxy_host ?? '')
 <template>
   <div v-if="store.config !== undefined" class="flex flex-col gap-row-2">
     <div class="flex flex-col">
-      <span class="font-bold">代理类型</span>
+      <span class="font-bold">代理型別</span>
       <n-radio-group v-model:value="store.config.proxy_mode" size="small">
-        <n-radio-button value="NoProxy">直连</n-radio-button>
-        <n-radio-button value="System">系统代理</n-radio-button>
-        <n-radio-button value="Custom">自定义</n-radio-button>
+        <n-radio-button value="NoProxy">直連</n-radio-button>
+        <n-radio-button value="System">系統代理</n-radio-button>
+        <n-radio-button value="Custom">自定義</n-radio-button>
       </n-radio-group>
 
       <n-input-group v-if="store.config.proxy_mode === 'Custom'" class="mt-1">
@@ -46,28 +46,28 @@ const proxyHost = ref<string>(store.config?.proxy_host ?? '')
     </div>
 
     <div class="flex flex-col gap-row-1">
-      <span class="font-bold">下载速度</span>
+      <span class="font-bold">下載速度</span>
       <div class="flex gap-1">
         <n-tooltip placement="top" trigger="hover">
-          <div>最多有多少个任务同时下载</div>
+          <div>最多有多少個任務同時下載</div>
           <template #trigger>
             <n-input-group class="w-40%">
-              <n-input-group-label size="small">任务并发</n-input-group-label>
+              <n-input-group-label size="small">任務併發</n-input-group-label>
               <n-input-number
                 class="w-full"
                 v-model:value="store.config.task_concurrency"
                 size="small"
-                @update:value="message.warning('对任务并发的修改需要重启才能生效')"
+                @update:value="message.warning('對任務併發的修改需要重啟才能生效')"
                 :min="1"
                 :parse="(x: string) => Number(x)" />
             </n-input-group>
           </template>
         </n-tooltip>
         <n-tooltip placement="top" trigger="hover">
-          <div>每个任务下载完成后休息多久</div>
+          <div>每個任務下載完成後休息多久</div>
           <template #trigger>
             <n-input-group class="w-60%">
-              <n-input-group-label size="small">任务下载间隔</n-input-group-label>
+              <n-input-group-label size="small">任務下載間隔</n-input-group-label>
               <n-input-number
                 class="w-full"
                 v-model:value="store.config.task_download_interval_sec"
@@ -82,25 +82,25 @@ const proxyHost = ref<string>(store.config?.proxy_host ?? '')
 
       <div class="flex gap-1">
         <n-tooltip placement="top" trigger="hover">
-          <div>最多有多少个分片同时下载</div>
+          <div>最多有多少個分片同時下載</div>
           <template #trigger>
             <n-input-group class="w-40%">
-              <n-input-group-label size="small">分片并发</n-input-group-label>
+              <n-input-group-label size="small">分片併發</n-input-group-label>
               <n-input-number
                 class="w-full"
                 v-model:value="store.config.chunk_concurrency"
                 size="small"
-                @update-value="message.warning('对分片并发的修改需要重启才能生效')"
+                @update-value="message.warning('對分片併發的修改需要重啟才能生效')"
                 :min="1"
                 :parse="(x: string) => Number(x)" />
             </n-input-group>
           </template>
         </n-tooltip>
         <n-tooltip placement="top" trigger="hover">
-          <div>每个分片下载完成后休息多久</div>
+          <div>每個分片下載完成後休息多久</div>
           <template #trigger>
             <n-input-group class="w-60%">
-              <n-input-group-label size="small">分片下载间隔</n-input-group-label>
+              <n-input-group-label size="small">分片下載間隔</n-input-group-label>
               <n-input-number
                 class="w-full"
                 v-model:value="store.config.chunk_download_interval_sec"

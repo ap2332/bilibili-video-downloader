@@ -25,12 +25,12 @@ import FavPanel from '../FavPane/components/FavPanel.vue'
 export type SearchType = 'Auto' | 'Normal' | 'Bangumi' | 'Cheese' | 'UserVideo' | 'Fav'
 
 const searchTypeOptions: SelectProps['options'] = [
-  { label: '自动', value: 'Auto' },
-  { label: '视频', value: 'Normal' },
-  { label: '番剧', value: 'Bangumi' },
-  { label: '课程', value: 'Cheese' },
+  { label: '自動', value: 'Auto' },
+  { label: '影片', value: 'Normal' },
+  { label: '番劇', value: 'Bangumi' },
+  { label: '課程', value: 'Cheese' },
   { label: 'UP投稿', value: 'UserVideo' },
-  { label: '收藏夹', value: 'Fav' },
+  { label: '收藏夾', value: 'Fav' },
 ]
 
 const store = useStore()
@@ -44,17 +44,17 @@ const searchResult = ref<SearchResult>()
 
 const searchLabel = computed(() => {
   if (searchTypeSelected.value === 'Normal') {
-    return '链接 / av... / BV...'
+    return '連結 / av... / BV...'
   } else if (searchTypeSelected.value === 'Bangumi') {
-    return '链接 / ep... / ss...'
+    return '連結 / ep... / ss...'
   } else if (searchTypeSelected.value === 'Cheese') {
-    return '链接 / ep... / ss...'
+    return '連結 / ep... / ss...'
   } else if (searchTypeSelected.value === 'UserVideo') {
-    return '个人空间链接 / uid...'
+    return '個人空間連結 / uid...'
   } else if (searchTypeSelected.value === 'Fav') {
-    return '收藏夹链接 / fid...'
+    return '收藏夾連結 / fid...'
   }
-  return '链接 / av... / BV... / ep... / ss... / uid... / fid...'
+  return '連結 / av... / BV... / ep... / ss... / uid... / fid...'
 })
 
 async function search(input: string, searchType: SearchType) {
@@ -82,7 +82,7 @@ async function search(input: string, searchType: SearchType) {
   } else if (searchType === 'Fav') {
     await searchFav(input, isUrl)
   } else {
-    message.error('未知的搜索类型')
+    message.error('未知的搜尋型別')
   }
   searching.value = false
 }
@@ -141,7 +141,7 @@ async function searchAuto(input: string, isUrl: boolean) {
   }
 
   if (params === undefined) {
-    message.error('解析输入失败，请输入正确的链接或ID(如 av... / BV... / ep... / ss... / uid...)')
+    message.error('解析輸入失敗，請輸入正確的連結或ID(如 av... / BV... / ep... / ss... / uid...)')
     return
   }
 
@@ -174,7 +174,7 @@ async function searchNormal(input: string, isUrl: boolean) {
   }
 
   if (params === undefined) {
-    message.error('解析输入失败，请输入正确的链接或ID(如 av... / BV...)')
+    message.error('解析輸入失敗，請輸入正確的連結或ID(如 av... / BV...)')
     return
   }
 
@@ -210,7 +210,7 @@ async function searchBangumi(input: string, isUrl: boolean) {
   }
 
   if (params === undefined) {
-    message.error('解析输入失败，请输入正确的链接或ID(如 ep... / ss...)')
+    message.error('解析輸入失敗，請輸入正確的連結或ID(如 ep... / ss...)')
     return
   }
 
@@ -246,7 +246,7 @@ async function searchCheese(input: string, isUrl: boolean) {
   }
 
   if (params === undefined) {
-    message.error('解析输入失败，请输入正确的链接或ID(如 ep... / ss...)')
+    message.error('解析輸入失敗，請輸入正確的連結或ID(如 ep... / ss...)')
     return
   }
 
@@ -279,7 +279,7 @@ async function searchUserVideo(input: string, isUrl: boolean) {
   }
 
   if (params === undefined) {
-    message.error('解析输入失败，请输入正确的个人空间链接或ID(如 uid...)')
+    message.error('解析輸入失敗，請輸入正確的個人空間連結或ID(如 uid...)')
     return
   }
 
@@ -312,7 +312,7 @@ async function searchFav(input: string, isUrl: boolean) {
   }
 
   if (params === undefined) {
-    message.error('解析输入失败，请输入正确的收藏夹链接或ID(如 fid...)')
+    message.error('解析輸入失敗，請輸入正確的收藏夾連結或ID(如 fid...)')
     return
   }
 

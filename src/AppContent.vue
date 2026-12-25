@@ -43,7 +43,7 @@ provide(searchPaneRefKey, searchPaneRef)
 provide(navDownloadButtonRefKey, downloadButtonRef)
 
 onMounted(() => {
-  // 屏蔽浏览器右键菜单
+  // 遮蔽瀏覽器右鍵選單
   document.oncontextmenu = (event) => {
     event.preventDefault()
   }
@@ -64,7 +64,7 @@ onMounted(() => {
       <div
         class="flex flex-col px-1 box-border border-r-solid border-r-1 border-r-[#DADADA] bg-[#F9F9F9] flex-shrink-0">
         <n-tooltip placement="right" trigger="hover" :show-arrow="false">
-          搜索
+          搜尋
           <template #trigger>
             <div
               class="flex cursor-pointer hover:text-sky-5 hover:bg-gray-2/70 rounded p-1 my-1"
@@ -76,7 +76,7 @@ onMounted(() => {
         </n-tooltip>
 
         <n-tooltip placement="right" trigger="hover" :show-arrow="false">
-          收藏夹
+          收藏夾
           <template #trigger>
             <div
               class="flex cursor-pointer hover:text-sky-5 hover:bg-gray-2/70 rounded p-1 my-1"
@@ -88,7 +88,7 @@ onMounted(() => {
         </n-tooltip>
 
         <n-tooltip placement="right" trigger="hover" :show-arrow="false">
-          历史记录
+          歷史記錄
           <template #trigger>
             <div
               class="flex cursor-pointer hover:text-sky-5 hover:bg-gray-2/70 rounded p-1 my-1"
@@ -100,7 +100,7 @@ onMounted(() => {
         </n-tooltip>
 
         <n-tooltip placement="right" trigger="hover" :show-arrow="false">
-          追番追剧
+          追番追劇
           <template #trigger>
             <div
               class="flex cursor-pointer hover:text-sky-5 hover:bg-gray-2/70 rounded p-1 my-1"
@@ -112,7 +112,7 @@ onMounted(() => {
         </n-tooltip>
 
         <n-tooltip placement="right" trigger="hover" :show-arrow="false">
-          稍后再看
+          稍後再看
           <template #trigger>
             <div
               class="flex cursor-pointer hover:text-sky-5 hover:bg-gray-2/70 rounded p-1 my-1"
@@ -124,7 +124,7 @@ onMounted(() => {
         </n-tooltip>
 
         <n-tooltip placement="right" trigger="hover" :show-arrow="false">
-          下载任务
+          下載任務
           <template #trigger>
             <n-badge :value="store.uncompletedProgressesCount" :offset="[-7, 7]">
               <div
@@ -150,7 +150,7 @@ onMounted(() => {
         </n-tooltip>
 
         <n-tooltip placement="right" trigger="hover" :show-arrow="false">
-          日志
+          日誌
           <template #trigger>
             <n-button text class="p-1" @click="logDialogShowing = true">
               <n-icon size="28">
@@ -161,7 +161,7 @@ onMounted(() => {
         </n-tooltip>
 
         <n-tooltip placement="right" trigger="hover" :show-arrow="false">
-          关于
+          關於
           <template #trigger>
             <n-button text class="p-1 mb-1" @click="aboutDialogShowing = true">
               <n-icon size="28">
