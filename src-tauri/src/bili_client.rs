@@ -387,19 +387,24 @@ impl BiliClient {
             ("bvid", bvid.to_string()),
             ("cid", cid.to_string()),
             ("qn", "127".to_string()),
+            ("fnver", "0".to_string()),
             ("fnval", "4048".to_string()),
             ("fourk", "1".to_string()),
         ];
-        if is_guest {
+        // 未登录时使用非 WBI 的 playurl 接口并携带 try_look=1，可获取 1080P/720P DASH 流
+        let endpoint = if is_guest {
             params.push(("try_look", "1".to_string()));
-        }
-        self.wbi(&mut params).await?;
+            "https://api.bilibili.com/x/player/playurl"
+        } else {
+            self.wbi(&mut params).await?;
+            "https://api.bilibili.com/x/player/wbi/playurl"
+        };
         let cookie = self.get_cookie_with_guest().await;
         // 发送获取普通url的请求
         let request = self
             .api_client
             .read()
-            .get("https://api.bilibili.com/x/player/wbi/playurl")
+            .get(endpoint)
             .query(&params)
             .header("cookie", cookie);
         let http_resp = request.send().await?;
