@@ -19,6 +19,7 @@ pub struct DownloadChunkTask {
     pub start: u64,
     pub end: u64,
     pub url: String,
+    pub backup_urls: Vec<String>,
     pub file: Arc<Mutex<File>>,
     pub chunk_index: usize,
 }
@@ -81,9 +82,34 @@ impl DownloadChunkTask {
     #[instrument(level = "error", skip_all)]
     async fn download_chunk(&self) -> eyre::Result<usize> {
         let bili_client = self.download_task.app.get_bili_client();
-        let chunk_data = bili_client
-            .get_media_chunk(&self.url, self.start, self.end)
-            .await?;
+        let mut last_err = None;
+        let mut chunk_data = None;
+
+        for candidate_url in std::iter::once(&self.url).chain(self.backup_urls.iter()) {
+            match bili_client
+                .get_media_chunk(candidate_url, self.start, self.end)
+                .await
+            {
+                Ok(data) => {
+                    chunk_data = Some(data);
+                    break;
+                }
+                Err(err) => {
+                    tracing::warn!(
+                        url = %candidate_url,
+                        chunk_index = self.chunk_index,
+                        error = %err,
+                        "CDN 分片下载失败，尝试切换到备用 CDN"
+                    );
+                    last_err = Some(err);
+                }
+            }
+        }
+
+        let chunk_data = match chunk_data {
+            Some(data) => data,
+            None => return Err(last_err.unwrap_or_else(|| eyre::eyre!("所有 CDN 均下载失败"))),
+        };
 
         let len = chunk_data.len() as u64;
         self.download_task

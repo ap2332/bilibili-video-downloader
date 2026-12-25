@@ -45,6 +45,7 @@ pub struct BiliClient {
     pub api_client: RwLock<ClientWithMiddleware>,
     pub media_client: RwLock<ClientWithMiddleware>,
     pub content_length_client: RwLock<Client>,
+    pub anonymous_cookie: RwLock<Option<String>>,
 }
 
 impl BiliClient {
@@ -63,6 +64,7 @@ impl BiliClient {
             api_client,
             media_client,
             content_length_client,
+            anonymous_cookie: RwLock::new(None),
         }
     }
 
@@ -380,19 +382,26 @@ impl BiliClient {
 
     #[instrument(level = "error", skip_all, fields(bvid = bvid, cid = cid))]
     pub async fn get_normal_url(&self, bvid: &str, cid: i64) -> eyre::Result<NormalMediaUrl> {
-        let params = json!({
-            "bvid": bvid,
-            "cid": cid,
-            "qn": 127,
-            "fnval": 4048,
-        });
+        let is_guest = self.app.get_config().read().sessdata.trim().is_empty();
+        let mut params: Vec<(&str, String)> = vec![
+            ("bvid", bvid.to_string()),
+            ("cid", cid.to_string()),
+            ("qn", "127".to_string()),
+            ("fnval", "4048".to_string()),
+            ("fourk", "1".to_string()),
+        ];
+        if is_guest {
+            params.push(("try_look", "1".to_string()));
+        }
+        self.wbi(&mut params).await?;
+        let cookie = self.get_cookie_with_guest().await;
         // 发送获取普通url的请求
         let request = self
             .api_client
             .read()
             .get("https://api.bilibili.com/x/player/wbi/playurl")
             .query(&params)
-            .header("cookie", self.get_cookie());
+            .header("cookie", cookie);
         let http_resp = request.send().await?;
         // 检查http响应状态码
         let status = http_resp.status();
@@ -431,19 +440,24 @@ impl BiliClient {
 
     #[instrument(level = "error", skip_all, fields(cid = cid))]
     async fn get_bangumi_url_v1(&self, cid: i64) -> eyre::Result<BangumiMediaUrl> {
-        let params = json!({
+        let is_guest = self.app.get_config().read().sessdata.trim().is_empty();
+        let mut params = json!({
             "cid": cid,
             "qn": 127,
             "fnval": 4048,
             "drm_tech_type": 2,
         });
+        if is_guest {
+            params["try_look"] = json!(1);
+        }
+        let cookie = self.get_cookie_with_guest().await;
         // 发送获取番剧url的请求
         let request = self
             .api_client
             .read()
             .get("https://api.bilibili.com/pgc/player/web/playurl")
             .query(&params)
-            .header("cookie", self.get_cookie());
+            .header("cookie", cookie);
         let http_resp = request.send().await?;
         // 检查http响应状态码
         let status = http_resp.status();
@@ -474,20 +488,25 @@ impl BiliClient {
 
     #[instrument(level = "error", skip_all, fields(cid = cid))]
     async fn get_bangumi_url_v2(&self, cid: i64) -> eyre::Result<BangumiMediaUrlV2> {
-        let params = json!({
+        let is_guest = self.app.get_config().read().sessdata.trim().is_empty();
+        let mut params = json!({
             "cid": cid,
             "qn": 127,
             "fnval": 4048,
             "drm_tech_type": 2,
             "from_client": "BROWSER",
         });
+        if is_guest {
+            params["try_look"] = json!(1);
+        }
+        let cookie = self.get_cookie_with_guest().await;
         // 发送获取番剧url的请求
         let request = self
             .api_client
             .read()
             .get("https://api.bilibili.com/pgc/player/web/v2/playurl")
             .query(&params)
-            .header("cookie", self.get_cookie());
+            .header("cookie", cookie);
         let http_resp = request.send().await?;
         // 检查http响应状态码
         let status = http_resp.status();
@@ -518,19 +537,24 @@ impl BiliClient {
 
     #[instrument(level = "error", skip_all, fields(ep_id = ep_id))]
     pub async fn get_cheese_url(&self, ep_id: i64) -> eyre::Result<CheeseMediaUrl> {
-        let params = json!({
+        let is_guest = self.app.get_config().read().sessdata.trim().is_empty();
+        let mut params = json!({
             "ep_id": ep_id,
             "qn": 127,
             "fnval": 4048,
             "drm_tech_type": 2,
         });
+        if is_guest {
+            params["try_look"] = json!(1);
+        }
+        let cookie = self.get_cookie_with_guest().await;
         // 发送获取课程url的请求
         let request = self
             .api_client
             .read()
             .get("https://api.bilibili.com/pugv/player/web/playurl")
             .query(&params)
-            .header("cookie", self.get_cookie());
+            .header("cookie", cookie);
         let http_resp = request.send().await?;
         // 检查http响应状态码
         let status = http_resp.status();
@@ -1098,6 +1122,51 @@ impl BiliClient {
     pub fn get_cookie(&self) -> String {
         let sessdata = self.app.get_config().read().sessdata.clone();
         format!("SESSDATA={}", sessdata.trim_end_matches(';'))
+    }
+
+    pub async fn get_cookie_with_guest(&self) -> String {
+        let sessdata = self.app.get_config().read().sessdata.clone();
+        let sessdata = sessdata.trim().trim_end_matches(';');
+        if !sessdata.is_empty() {
+            return format!("SESSDATA={sessdata}");
+        }
+
+        if let Some(cached) = self.anonymous_cookie.read().clone() {
+            return cached;
+        }
+
+        let resp = self
+            .api_client
+            .read()
+            .get("https://api.bilibili.com/x/frontend/finger/spi")
+            .send()
+            .await;
+
+        let Ok(http_resp) = resp else {
+            return String::new();
+        };
+        let Ok(body) = http_resp.text().await else {
+            return String::new();
+        };
+        let Ok(bili_resp) = serde_json::from_str::<BiliResp>(&body) else {
+            return String::new();
+        };
+        let Some(data) = bili_resp.data else {
+            return String::new();
+        };
+
+        let mut parts = Vec::new();
+        if let Some(buvid3) = data.get("b_3").and_then(|v| v.as_str()) {
+            parts.push(format!("buvid3={buvid3}"));
+        }
+        if let Some(buvid4) = data.get("b_4").and_then(|v| v.as_str()) {
+            parts.push(format!("buvid4={buvid4}"));
+        }
+        let cookie = parts.join("; ");
+        if !cookie.is_empty() {
+            *self.anonymous_cookie.write() = Some(cookie.clone());
+        }
+        cookie
     }
 }
 

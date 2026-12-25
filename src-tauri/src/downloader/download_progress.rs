@@ -791,6 +791,7 @@ impl Tasks {
         let video = VideoTask {
             selected: config.download_video,
             url: String::new(),
+            backup_urls: Vec::new(),
             video_quality: VideoQuality::Unknown,
             codec_type: CodecType::Unknown,
             content_length: 0,
@@ -802,6 +803,7 @@ impl Tasks {
         let audio = AudioTask {
             selected: config.download_audio,
             url: String::new(),
+            backup_urls: Vec::new(),
             audio_quality: AudioQuality::Unknown,
             content_length: 0,
             chunks: Vec::new(),

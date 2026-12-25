@@ -34,6 +34,7 @@ const CHUNK_SIZE: u64 = 2 * 1024 * 1024; // 2MB
 pub struct VideoTask {
     pub selected: bool,
     pub url: String,
+    pub backup_urls: Vec<String>,
     pub video_quality: VideoQuality,
     pub codec_type: CodecType,
     pub content_length: u64,
@@ -298,7 +299,14 @@ impl VideoTask {
             .unwrap_or(&media.url_with_content_length[0])
             .clone();
 
+        let backup_urls: Vec<String> = media
+            .url_with_content_length
+            .iter()
+            .filter_map(|(u, _)| (u != &url).then(|| u.clone()))
+            .collect();
+
         self.url = url;
+        self.backup_urls = backup_urls;
 
         if self.content_length != content_length {
             let chunk_count = content_length.div_ceil(CHUNK_SIZE);
@@ -393,6 +401,7 @@ impl VideoTask {
                 start,
                 end,
                 url: video_task.url.clone(),
+                backup_urls: video_task.backup_urls.clone(),
                 file: file.clone(),
                 chunk_index,
             };
