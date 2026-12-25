@@ -203,15 +203,22 @@ impl BiliClient {
             Aid(aid) => json!({"aid": aid}),
         };
         // 发送获取普通视频信息的请求
-        let request = self
-            .api_client
-            .read()
-            .get("https://api.bilibili.com/x/web-interface/view")
-            .query(&params)
-            .header("cookie", self.get_cookie());
+        let sessdata = self.app.get_config().read().sessdata.clone();
+        let request = with_optional_session_cookie(
+            self.api_client
+                .read()
+                .get("https://api.bilibili.com/x/web-interface/view")
+                .query(&params),
+            &sessdata,
+        );
         let http_resp = request.send().await?;
-        // 检查http响应状态码
+        // 风控响应不是视频信息，停止本次请求，不输出整页 HTML。
         let status = http_resp.status();
+        if status == StatusCode::PRECONDITION_FAILED {
+            return Err(eyre!(
+                "哔哩哔哩拒绝了本次访问（HTTP 412，安全风控）。请停止重复请求，稍后再试；如持续发生，请在官方网页确认视频可访问或联系官方客服。"
+            ));
+        }
         let body = http_resp.text().await?;
         if status != StatusCode::OK {
             return Err(eyre!("预料之外的状态码({status}): {body}"));
@@ -1172,6 +1179,49 @@ impl BiliClient {
             *self.anonymous_cookie.write() = Some(cookie.clone());
         }
         cookie
+    }
+}
+
+// 未登录时不发送空的 SESSDATA Cookie；已登录时保留用户自己的会话。
+fn with_optional_session_cookie(
+    request: reqwest_middleware::RequestBuilder,
+    sessdata: &str,
+) -> reqwest_middleware::RequestBuilder {
+    let sessdata = sessdata.trim().trim_end_matches(';').trim();
+    if sessdata.is_empty() {
+        request
+    } else {
+        request.header("cookie", format!("SESSDATA={sessdata}"))
+    }
+}
+
+#[cfg(test)]
+mod guest_request_tests {
+    use super::*;
+
+    fn request_for(sessdata: &str) -> reqwest::Request {
+        let client = reqwest_middleware::ClientBuilder::new(Client::new()).build();
+        with_optional_session_cookie(
+            client.get("https://api.bilibili.com/x/web-interface/view"),
+            sessdata,
+        )
+        .build()
+        .expect("request should be valid")
+    }
+
+    #[test]
+    fn guest_request_has_no_cookie_header() {
+        for sessdata in ["", "   ", " ; "] {
+            assert!(!request_for(sessdata).headers().contains_key("cookie"));
+        }
+    }
+
+    #[test]
+    fn signed_in_request_preserves_session() {
+        assert_eq!(
+            request_for("test-session;").headers().get("cookie").unwrap().to_str().unwrap(),
+            "SESSDATA=test-session"
+        );
     }
 }
 

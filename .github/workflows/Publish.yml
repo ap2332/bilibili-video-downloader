@@ -2,6 +2,11 @@ name: "publish"
 
 on:
   workflow_dispatch:
+    inputs:
+      include_macos:
+        description: Build macOS DMGs as well (requires macOS runners)
+        type: boolean
+        default: true
   push:
     tags:
       - "v*"
@@ -104,6 +109,9 @@ jobs:
       - name: Build tauri app
         uses: tauri-apps/tauri-action@v0
 
+      - name: Test guest request behavior
+        run: cargo test --release --manifest-path src-tauri/Cargo.toml --lib guest_request_tests
+
       - name: Create artifacts directory
         run: mkdir -p artifacts
 
@@ -127,6 +135,7 @@ jobs:
           path: artifacts/*
 
   macos-build:
+    if: ${{ github.event_name != 'workflow_dispatch' || inputs.include_macos }}
     needs: get-version
     env:
       VERSION: ${{ needs.get-version.outputs.VERSION }}
@@ -179,6 +188,7 @@ jobs:
 
   create-release:
     needs: [ windows-build, linux-build, macos-build ]
+    if: ${{ always() && !cancelled() && needs.windows-build.result == 'success' && needs.linux-build.result == 'success' && (needs.macos-build.result == 'success' || needs.macos-build.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -196,12 +206,14 @@ jobs:
           path: artifacts/linux
 
       - name: Download macOS aarch64 assets
+        if: ${{ needs.macos-build.result == 'success' }}
         uses: actions/download-artifact@v4
         with:
           name: macos-assets-aarch64
           path: artifacts/macos-aarch64
 
       - name: Download macOS x86_64 assets
+        if: ${{ needs.macos-build.result == 'success' }}
         uses: actions/download-artifact@v4
         with:
           name: macos-assets-x86_64
@@ -223,12 +235,10 @@ jobs:
             Download the installer or portable archive for your platform.
             Windows x64: EXE installer or portable ZIP (extract before running).
             Linux x64: DEB, RPM, or portable TAR.GZ.
-            macOS: DMG for Apple Silicon or Intel.
+            macOS: ${{ needs.macos-build.result == 'success' && 'DMG for Apple Silicon or Intel.' || 'Not included in this build.' }}
+            ${{ needs.windows-build.outputs.VERSION == '0.2.6' && 'Corrected missing-session handling for ordinary video information requests. HTTP 412 still means that Bilibili has denied the request; guest availability depends on the service.' || '' }}
             Licensing: upstream code MIT; new original contributions MIT-0 OR 0BSD. See the included license notices.
-          files: |
-            artifacts/windows/*
-            artifacts/linux/*
-            artifacts/macos-aarch64/*
-            artifacts/macos-x86_64/*
+          files: artifacts/*/*
+          fail_on_unmatched_files: true
           draft: true
           prerelease: false
