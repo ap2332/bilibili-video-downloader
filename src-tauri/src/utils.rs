@@ -180,13 +180,59 @@ pub fn seconds_to_srt_time(seconds: f64) -> String {
     format!("{h:02}:{m:02}:{s:02},{ms:03}")
 }
 
+fn ffmpeg_program_in(dir: &Path) -> PathBuf {
+    dir.join(format!(
+        "com.lanyeeee.bilibili-video-downloader-ffmpeg{}",
+        std::env::consts::EXE_SUFFIX
+    ))
+}
+
 #[instrument(level = "error", skip_all)]
 pub fn get_ffmpeg_program() -> eyre::Result<PathBuf> {
-    let ffmpeg_program = std::env::current_exe()
-        .wrap_err("获取当前可执行文件路径失败")?
+    let executable = std::env::current_exe().wrap_err("获取当前可执行文件路径失败")?;
+    let directory = executable
         .parent()
-        .ok_or_eyre("获取当前可执行文件所在目录失败")?
-        .join("com.lanyeeee.bilibili-video-downloader-ffmpeg");
+        .ok_or_eyre("获取当前可执行文件所在目录失败")?;
+    let ffmpeg_program = ffmpeg_program_in(directory);
+
+    if !ffmpeg_program.is_file() {
+        return Err(eyre::eyre!(
+            "找不到 FFmpeg 程序：{}。请确认已完整解压或安装应用。",
+            ffmpeg_program.display()
+        ));
+    }
 
     Ok(ffmpeg_program)
+}
+
+#[cfg(test)]
+mod ffmpeg_program_tests {
+    use super::*;
+
+    #[test]
+    fn resolves_bundled_filename_for_platform() {
+        let dir = Path::new("bundle");
+        #[cfg(windows)]
+        let expected = "com.lanyeeee.bilibili-video-downloader-ffmpeg.exe";
+        #[cfg(not(windows))]
+        let expected = "com.lanyeeee.bilibili-video-downloader-ffmpeg";
+
+        assert_eq!(ffmpeg_program_in(dir), dir.join(expected));
+    }
+
+    #[test]
+    #[ignore = "requires an extracted portable bundle"]
+    fn packaged_sidecar_launches() {
+        let dir = std::env::var_os("BILIBILI_PORTABLE_SMOKE_DIR")
+            .expect("BILIBILI_PORTABLE_SMOKE_DIR must identify the extracted bundle");
+        let dir = Path::new(&dir);
+        let program = ffmpeg_program_in(dir);
+        assert!(program.is_file(), "missing FFmpeg file: {}", program.display());
+        let output = std::process::Command::new(&program)
+            .arg("-version")
+            .output()
+            .expect("the bundled FFmpeg must launch");
+        assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stderr));
+        assert!(String::from_utf8_lossy(&output.stdout).contains("ffmpeg version"));
+    }
 }
