@@ -16,7 +16,7 @@
 [Русский](README.ru.md) |
 [Italiano](README.it.md)
 
-**Tauri**, **Rust**, **Vue 3**로 제작된 크로스 플랫폼 Bilibili 동영상 다운로더입니다.
+여러 플랫폼에서 Bilibili 동영상을 다운로드할 수 있는 도구입니다. **Tauri**, **Rust**, **Vue 3**를 사용합니다.
 
 > **AI 고지:** 이 프로젝트의 일부(최근 기능, 수정 사항 및 문서 포함)는 AI로 생성되거나 AI의 도움을 받아 작성되었습니다.
 
@@ -28,6 +28,8 @@
 - **다양한 미디어 지원:** 일반 동영상, 애니메이션, 강좌, 탄막(XML/ASS), 자막, 커버, NFO 및 챕터 지원.
 
 ## 빌드
+
+저장소의 루트 디렉터리에서 다음 명령을 순서대로 실행하세요.
 
 ```bash
 cargo check --manifest-path src-tauri/Cargo.toml

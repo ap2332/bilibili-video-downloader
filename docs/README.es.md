@@ -16,7 +16,7 @@
 [Русский](README.ru.md) |
 [Italiano](README.it.md)
 
-Descargador multiplataforma de videos de Bilibili creado con **Tauri**, **Rust** y **Vue 3**.
+Esta herramienta permite descargar videos de Bilibili en varias plataformas. Utiliza **Tauri**, **Rust** y **Vue 3**.
 
 > **Aviso sobre IA:** Partes de este proyecto (incluidas funciones recientes, correcciones y documentación) fueron generadas o asistidas por IA.
 
@@ -28,6 +28,8 @@ Descargador multiplataforma de videos de Bilibili creado con **Tauri**, **Rust**
 - **Soporte completo:** Videos normales, bangumi, cursos, danmaku (XML/ASS), subtítulos, portadas, NFO y capítulos.
 
 ## Compilación
+
+Ejecuta estos comandos uno por uno desde la raíz del repositorio.
 
 ```bash
 cargo check --manifest-path src-tauri/Cargo.toml

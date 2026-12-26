@@ -16,7 +16,7 @@
 [Русский](README.ru.md) |
 [Italiano](README.it.md)
 
-Plattformübergreifender Bilibili-Video-Downloader mit **Tauri**, **Rust** und **Vue 3**.
+Dieser plattformübergreifende Bilibili-Video-Downloader verwendet **Tauri**, **Rust** und **Vue 3**.
 
 > **KI-Hinweis:** Teile dieses Projekts (einschließlich neuerer Funktionen, Fehlerbehebungen und Dokumentation) wurden mit KI erstellt oder unterstützt.
 
@@ -28,6 +28,8 @@ Plattformübergreifender Bilibili-Video-Downloader mit **Tauri**, **Rust** und *
 - **Umfangreiche Unterstützung:** Normale Videos, Bangumi, Kurse, Danmaku (XML/ASS), Untertitel, Cover, NFO und Kapitel.
 
 ## Build
+
+Führe die folgenden Befehle einzeln im Stammverzeichnis des Repositorys aus.
 
 ```bash
 cargo check --manifest-path src-tauri/Cargo.toml

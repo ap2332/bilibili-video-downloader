@@ -16,7 +16,7 @@
 [Русский](README.ru.md) |
 [Italiano](README.it.md)
 
-Downloader video Bilibili multipiattaforma realizzato con **Tauri**, **Rust** e **Vue 3**.
+Questo strumento scarica video di Bilibili su più piattaforme. Utilizza **Tauri**, **Rust** e **Vue 3**.
 
 > **Nota sull'IA:** Parti di questo progetto (incluse funzionalità recenti, correzioni e documentazione) sono state generate o assistite dall'IA.
 
@@ -28,6 +28,8 @@ Downloader video Bilibili multipiattaforma realizzato con **Tauri**, **Rust** e 
 - **Supporto completo:** Video normali, bangumi, corsi, danmaku (XML/ASS), sottotitoli, copertine, NFO e capitoli.
 
 ## Compilazione
+
+Esegui i comandi seguenti uno per volta dalla radice del repository.
 
 ```bash
 cargo check --manifest-path src-tauri/Cargo.toml

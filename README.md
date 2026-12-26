@@ -16,19 +16,21 @@
 [Русский](docs/README.ru.md) |
 [Italiano](docs/README.it.md)
 
-A cross-platform Bilibili video downloader built with **Tauri**, **Rust**, and **Vue 3**.
+This application downloads Bilibili videos on multiple platforms. It uses **Tauri**, **Rust**, and **Vue 3**.
 
-> **AI Disclosure:** Portions of this project (including recent features, fixes, and documentation) were generated or assisted by AI.
+> **AI Disclosure:** AI generated or helped to make parts of this project. These parts include recent features, corrections, and documentation.
 
 ## Key Features
 
-- **Unauthenticated HD (1080P) Downloads:** Uses the non-WBI `/x/player/playurl` endpoint with `try_look=1` and anonymous `buvid3`/`buvid4` cookies to retrieve 1080P/720P DASH streams without logging in.
-- **Automatic CDN Fallback:** Automatically switches to backup CDN URLs when the primary CDN returns errors (e.g., `HTTP 403` / `567`) or is blocked during chunk downloads.
-- **Chunked & Resumable Downloads:** Splits media streams into parallel chunks with resume support.
-- **Rich Media Support:** Supports normal videos, bangumi, courses, danmaku (XML/ASS), subtitles, covers, NFO metadata, and chapter/skip segments.
-- **Proxy Support:** Configurable no-proxy, system proxy, or custom HTTP proxy.
+- **Unauthenticated HD (1080P) Downloads:** The application uses the non-WBI `/x/player/playurl` endpoint with `try_look=1` and anonymous `buvid3`/`buvid4` cookies to retrieve 1080P/720P DASH streams without logging in.
+- **Automatic CDN Fallback:** The application switches to backup CDN URLs if a primary CDN returns errors (for example, `HTTP 403` / `567`). It also switches if the primary CDN is blocked during chunk downloads.
+- **Chunked & Resumable Downloads:** The application divides media streams into chunks. It downloads chunks in parallel and can continue interrupted downloads.
+- **Rich Media Support:** The application supports normal videos, bangumi, courses, danmaku (XML/ASS), subtitles, covers, NFO metadata, and chapter/skip segments.
+- **Proxy Support:** Select direct connection, system proxy, or custom HTTP proxy.
 
 ## Build & Verify
+
+Run these commands in sequence from the repository root.
 
 ```bash
 # Check Rust backend
@@ -41,9 +43,9 @@ pnpm build
 
 ## Notes
 
-- Guest 1080P availability depends on Bilibili's server-side `try_look=1` policy. Content requiring login or VIP membership (e.g., 4K/HDR, 1080P60, VIP bangumi) still requires an account.
-- You may need to comply with third-party attribution and license requirements.
+- Bilibili's server policy for `try_look=1` controls guest 1080P availability. An account is necessary for content that requires login or VIP membership (for example, 4K/HDR, 1080P60, and VIP bangumi).
+- Obey all applicable third-party attribution and license requirements.
 
 ## License
 
-The original code from [`lanyeeee/bilibili-video-downloader`](https://github.com/lanyeeee/bilibili-video-downloader) remains under the [MIT License](LICENSE_lanyeeee.md); its copyright and permission notices must be retained. New original contributions to this repository are available under either [MIT No Attribution (MIT-0)](LICENSE-mit-0.md) or [BSD Zero Clause (0BSD)](LICENSE-0bsd.md), at your option. This does not remove existing third-party license or attribution obligations. See [LICENSE.md](LICENSE.md) for the licensing overview.
+The original code from [`lanyeeee/bilibili-video-downloader`](https://github.com/lanyeeee/bilibili-video-downloader) remains under the [MIT License](LICENSE_lanyeeee.md). Keep its copyright and permission notices. New original contributions to this repository are available under either [MIT No Attribution (MIT-0)](LICENSE-mit-0.md) or [BSD Zero Clause (0BSD)](LICENSE-0bsd.md), at your option. This does not remove existing third-party license or attribution obligations. See [LICENSE.md](LICENSE.md) for the licensing overview.

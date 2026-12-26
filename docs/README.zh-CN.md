@@ -16,7 +16,7 @@
 [Русский](README.ru.md) |
 [Italiano](README.it.md)
 
-基于 **Tauri**、**Rust** 与 **Vue 3** 的跨平台 Bilibili 视频下载器。
+本工具可在多个平台下载 Bilibili 视频。采用 **Tauri**、**Rust** 和 **Vue 3** 开发。
 
 > **AI 声明：** 本项目部分内容（包括近期功能、修复与文档）由 AI 生成或协助编写。
 
@@ -29,6 +29,8 @@
 - **代理支持：** 支持直连、系统代理或自定义 HTTP 代理。
 
 ## 构建与验证
+
+在仓库根目录依次执行以下命令。
 
 ```bash
 cargo check --manifest-path src-tauri/Cargo.toml
